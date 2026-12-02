@@ -16,7 +16,7 @@ def blocks(text):
     parts = {}
     for name, body in re.findall(r"<!-- @(\w+) -->\n(.*?)(?=<!-- @\w+ -->|\Z)", text, re.S):
         parts[name] = body.strip() + "\n"
-    for needed in ("buy", "main", "reviews", "end"):
+    for needed in ("buy", "main", "end"):
         if needed not in parts:
             sys.exit("src/zara.html: missing block @" + needed)
     return parts
@@ -35,7 +35,6 @@ def main():
              .replace("__CSS__", json.dumps(css, ensure_ascii=False))
              .replace("__HTML_BUY__", json.dumps(parts["buy"], ensure_ascii=False))
              .replace("__HTML_MAIN__", json.dumps(parts["main"], ensure_ascii=False))
-             .replace("__HTML_REVIEWS__", json.dumps(parts["reviews"], ensure_ascii=False))
              .replace("__HTML_END__", json.dumps(parts["end"], ensure_ascii=False)))
     if "__CSS__" in out or "__HTML_" in out:
         sys.exit("placeholder left in output")

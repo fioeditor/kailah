@@ -12,8 +12,8 @@
     var CSS = __CSS__;
     var HTML_BUY = __HTML_BUY__;
     var HTML_MAIN = __HTML_MAIN__;
-    var HTML_REVIEWS = __HTML_REVIEWS__;
     var HTML_END = __HTML_END__;
+    var STORY_INTERVAL = 1000;
 
     var root = document.documentElement;
 
@@ -65,9 +65,6 @@
             void el.offsetWidth;
             el.classList.add('kl-swap');
         });
-        each('.js-kl-pick', function (el) {
-            el.setAttribute('aria-pressed', !root.classList.contains('kl-nopick') && el.getAttribute('data-letter') === letter ? 'true' : 'false');
-        });
     }
 
     function money(text) {
@@ -105,19 +102,6 @@
         out.hidden = false;
     }
 
-    /* Sales counter shown by the theme ("+7490 vendidos"), reused in the reviews heading. */
-    function soldCount() {
-        var el = document.querySelector('#single-product .product-info > .font-small');
-        var m = el && el.textContent.replace(/\s+/g, ' ').match(/\+?\s*([\d.]+)\s*vendidos/i);
-        var n = m ? parseInt(m[1].replace(/\./g, ''), 10) : 0;
-        each('.js-kl-sold', function (out) {
-            if (n >= 100) {
-                out.querySelector('b').textContent = '+' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-                out.hidden = false;
-            }
-        });
-    }
-
     /* Gallery: photo counter and the chosen letter over the main image. */
     function galleryChips(tries) {
         var gal = document.querySelector('#single-product .js-swiper-product');
@@ -143,69 +127,20 @@
         sw.on('slideChange', show);
     }
 
-    /* Customer prints carousel: native scroll-snap, arrows, progress bar and a gentle
-       autoplay that pauses on hover, focus, touch, off screen and with reduced motion. */
-    function proofCarousel() {
-        var track = document.querySelector('.js-kl-proof-track');
-        if (!track) { return; }
-        var stage = document.querySelector('.js-kl-proof-stage') || track;
-        var prev = document.querySelector('.js-kl-proof-prev');
-        var next = document.querySelector('.js-kl-proof-next');
-        var bar = document.querySelector('.js-kl-proof-bar');
-        function step() {
-            var card = track.querySelector('li');
-            return card ? card.getBoundingClientRect().width + 12 : track.clientWidth;
-        }
-        function edges() {
-            if (prev) { prev.disabled = track.scrollLeft < 4; }
-            if (next) { next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; }
-            if (bar && track.scrollWidth > 0) {
-                bar.style.width = Math.min(100, track.clientWidth / track.scrollWidth * 100) + '%';
-                bar.style.left = (track.scrollLeft / track.scrollWidth * 100) + '%';
-            }
-        }
-        var resumeAt = 0;
-        function nudge() { resumeAt = Date.now() + 9000; }
-        if (prev) { prev.addEventListener('click', function () { nudge(); track.scrollBy({ left: -step(), behavior: 'smooth' }); }); }
-        if (next) { next.addEventListener('click', function () { nudge(); track.scrollBy({ left: step(), behavior: 'smooth' }); }); }
-        track.addEventListener('scroll', function () { requestAnimationFrame(edges); }, { passive: true });
-        window.addEventListener('resize', function () { requestAnimationFrame(edges); }, { passive: true });
-        edges();
-
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-        var visible = false, held = false;
-        stage.addEventListener('mouseenter', function () { held = true; });
-        stage.addEventListener('mouseleave', function () { held = false; });
-        stage.addEventListener('focusin', function () { held = true; });
-        stage.addEventListener('focusout', function () { held = false; });
-        track.addEventListener('touchstart', nudge, { passive: true });
-        track.addEventListener('wheel', nudge, { passive: true });
-        if ('IntersectionObserver' in window) {
-            new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.4 }).observe(track);
-        } else {
-            visible = true;
-        }
-        setInterval(function () {
-            if (held || !visible || document.hidden || Date.now() < resumeAt) { return; }
-            var atEnd = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
-            track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + step(), behavior: 'smooth' });
-        }, 4500);
-    }
-
-    /* The reviews app (Avalie) renders a cross-origin iframe in the before_footer slot, later
-       than our script. Its inside cannot be styled; the heading and prints go right before it,
-       and the slot gets a frame with a capped height and a "ver todas" toggle. */
-    function placeReviews(head, tries) {
+    /* The reviews app (Avalie) renders a cross-origin iframe in the before_footer slot, later than
+       this script. Its inside cannot be styled; the slot gets a framed block with a capped height
+       and a "ver todas" toggle. It already sits right before the FAQ, as in the reference layout. */
+    function frameReviews(tries) {
         var slot = document.querySelector('[data-slot="before_footer"]');
         var frame = slot && slot.querySelector('iframe');
         if (!frame) {
-            if (tries < 60) { setTimeout(function () { placeReviews(head, tries + 1); }, 250); }
+            if (tries < 60) { setTimeout(function () { frameReviews(tries + 1); }, 250); }
             return;
         }
         var box = slot.closest('.js-nubesdk-slot') || slot;
         if (box.classList.contains('kl-reviews-app')) { return; }
-        box.parentNode.insertBefore(head, box);
         box.classList.add('kl-reviews-app', 'kl-reviews-app--capped');
+        box.id = box.id || 'kl-avaliacoes';
         var more = document.createElement('div');
         more.className = 'kl-reviews-more';
         more.innerHTML = '<button type="button" class="kl-link-btn" aria-expanded="false">Ver todas as avaliações</button>';
@@ -214,8 +149,73 @@
             var open = box.classList.toggle('kl-reviews-app--capped') === false;
             this.setAttribute('aria-expanded', open ? 'true' : 'false');
             this.textContent = open ? 'Mostrar menos' : 'Ver todas as avaliações';
-            if (!open) { head.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            if (!open) { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         });
+    }
+
+    /* Stories: a 3-column row on desktop; on phones a one-by-one carousel that moves on its own
+       every STORY_INTERVAL ms. It pauses while touched, off screen, in a hidden tab, and for a few
+       seconds after a manual swipe; it never runs with reduced motion. */
+    function storiesCarousel() {
+        var track = document.querySelector('.js-kl-stories');
+        var dots = document.querySelectorAll('.js-kl-dots .kl-dot');
+        if (!track || !dots.length) { return; }
+        var mobile = window.matchMedia('(max-width: 767px)');
+        function index() {
+            var w = track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width : track.clientWidth;
+            return Math.round(track.scrollLeft / Math.max(1, w));
+        }
+        function go(i) {
+            var item = track.children[i];
+            if (item) { track.scrollTo({ left: item.offsetLeft - track.offsetLeft, behavior: 'smooth' }); }
+        }
+        function mark() {
+            var i = index();
+            for (var d = 0; d < dots.length; d++) { dots[d].setAttribute('aria-current', d === i ? 'true' : 'false'); }
+        }
+        var resumeAt = 0;
+        function hold() { resumeAt = Date.now() + 4000; }
+        for (var d = 0; d < dots.length; d++) {
+            (function (n) { dots[n].addEventListener('click', function () { hold(); go(n); }); })(d);
+        }
+        track.addEventListener('scroll', function () { requestAnimationFrame(mark); }, { passive: true });
+        track.addEventListener('touchstart', hold, { passive: true });
+        track.addEventListener('pointerdown', hold, { passive: true });
+        mark();
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+        var visible = false;
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.5 }).observe(track);
+        } else {
+            visible = true;
+        }
+        setInterval(function () {
+            if (!mobile.matches || !visible || document.hidden || Date.now() < resumeAt) { return; }
+            var i = index() + 1;
+            go(i >= track.children.length ? 0 : i);
+        }, STORY_INTERVAL);
+    }
+
+    /* Soft entrance for section content: content is visible by default and only fades up once
+       when it scrolls in (the class is added by JS, so without it nothing stays hidden). */
+    function softReveal() {
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+        var items = document.querySelectorAll('.kl-main .kl-reveal, .kl-end .kl-reveal');
+        var io = new IntersectionObserver(function (entries) {
+            for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                    entries[i].target.classList.add('kl-in');
+                    io.unobserve(entries[i].target);
+                }
+            }
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+        for (var i = 0; i < items.length; i++) {
+            items[i].style.setProperty('--kl-i', String(i % 5));
+            if (items[i].getBoundingClientRect().top > window.innerHeight) {
+                items[i].classList.add('kl-pre');
+                io.observe(items[i]);
+            }
+        }
     }
 
     /* The theme's fixed header slides in on scroll down and out on scroll up, which flickers
@@ -254,9 +254,6 @@
         info.insertAdjacentHTML('beforeend', html(HTML_BUY));
         sp.insertAdjacentHTML('afterend', html(HTML_MAIN));
 
-        var tmp = document.createElement('div');
-        tmp.innerHTML = html(HTML_REVIEWS);
-        var reviewsHead = tmp.firstElementChild;
         var endWrap = document.createElement('div');
         endWrap.innerHTML = html(HTML_END);
         var end = endWrap.firstElementChild;
@@ -265,9 +262,7 @@
         } else {
             document.querySelector('.kl-main').appendChild(end);
         }
-        /* Prints go right before the reviews app; until it shows up they sit after the main sections. */
-        document.querySelector('.kl-main').appendChild(reviewsHead);
-        placeReviews(reviewsHead, 0);
+        frameReviews(0);
 
         document.addEventListener('click', function (e) {
             if (e.target.closest && e.target.closest('#single-product .js-addtocart')) { needPick(e); }
@@ -281,11 +276,6 @@
             if (t.closest('#single-product .js-insta-variant')) {
                 root.classList.remove('kl-nopick', 'kl-need-pick');
                 setTimeout(updateLetter, 50);
-            }
-            var pick = t.closest('.js-kl-pick');
-            if (pick) {
-                var bullet = document.querySelector('#single-product .js-insta-variant[data-option="' + pick.getAttribute('data-letter') + '"]');
-                if (bullet) { bullet.click(); scrollToPicker(); }
             }
             if (t.closest('.js-kl-goto')) {
                 e.preventDefault();
@@ -310,9 +300,9 @@
 
         updateLetter();
         updateSavings();
-        soldCount();
         galleryChips(0);
-        proofCarousel();
+        storiesCarousel();
+        softReveal();
         stableHeader();
         reveal();
     }
