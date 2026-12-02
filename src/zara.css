@@ -154,7 +154,7 @@
 }
 
 /* Stories: three columns on desktop, one-by-one carousel on phones */
-.kl-on .kl-stories__track { list-style: none; margin: 0 -20px; padding: 0 20px; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+.kl-on .kl-stories__track { list-style: none; margin: 0 -20px; padding: 0 20px; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
 .kl-on .kl-stories__track::-webkit-scrollbar { display: none; }
 .kl-on .kl-story { scroll-snap-align: start; scroll-snap-stop: always; }
 .kl-on .kl-story figure { margin: 0 0 16px; border-radius: 12px; overflow: hidden; }
