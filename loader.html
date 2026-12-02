@@ -12,7 +12,9 @@
   d.classList.add('kl-loading');
   setTimeout(function () { d.classList.remove('kl-loading'); }, 2500);
   var j = document.createElement('script');
-  j.src = 'https://cdn.jsdelivr.net/gh/fioeditor/kailah@1/dist/kailah-zara.js';
+  /* jsDelivr tells browsers to keep the file for 7 days; the hourly stamp makes visitors
+     pick up a new published version within an hour. */
+  j.src = 'https://cdn.jsdelivr.net/gh/fioeditor/kailah@1/dist/kailah-zara.js?h=' + Math.floor(Date.now() / 3600000);
   j.async = true;
   j.onerror = function () { d.classList.remove('kl-loading'); };
   (document.head || d).appendChild(j);
