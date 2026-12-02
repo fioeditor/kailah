@@ -172,10 +172,10 @@
 /* Checklist */
 .kl-on .kl-check { background: var(--kl-alt); }
 .kl-on .kl-check__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.kl-on .kl-check__list li { display: grid; gap: 10px; padding: 18px 20px; border-radius: 12px; background: #fff; border: 1px solid var(--kl-line); transition: border-color .3s var(--kl-ease), transform .3s var(--kl-ease); }
+.kl-on .kl-check__list li { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 20px; border-radius: 12px; background: #fff; border: 1px solid var(--kl-line); transition: border-color .3s var(--kl-ease), transform .3s var(--kl-ease); }
 .kl-on .kl-check__list p { margin: 0; font-size: 15px; line-height: 1.55; }
 .kl-on .kl-check__list p b { display: block; color: var(--kl-ink); font-size: 16px; margin-bottom: 2px; }
-.kl-on .kl-check__ans { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14.5px; color: var(--kl-brown); }
+.kl-on .kl-check__ans { display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; font-weight: 600; font-size: 14.5px; color: var(--kl-brown); }
 .kl-on .kl-check__tick { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--kl-brown); color: #fff; }
 .kl-on .kl-check__tick svg { width: 16px; height: 16px; stroke-width: 2; }
 @media (hover: hover) {
@@ -245,7 +245,9 @@
     .kl-on .kl-anat__grid { grid-template-columns: 1fr 1fr; gap: 72px; }
     .kl-on .kl-stories__track { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); grid-auto-columns: auto; gap: 28px; overflow: visible; margin: 0; padding: 0; }
     .kl-on .kl-dots { display: none; }
-    .kl-on .kl-check__list li { grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 20px 24px; }
+    /* Fixed answer column: every tick lines up and no answer wraps */
+    .kl-on .kl-check__list li { grid-template-columns: 1fr 248px; justify-items: stretch; align-items: center; text-align: left; gap: 32px; padding: 20px 28px; }
+    .kl-on .kl-check__ans { justify-content: flex-start; }
     .kl-on .kl-about__grid { grid-template-columns: 5fr 6fr; gap: 80px; }
     .kl-on .kl-reviews-app { padding-top: 80px; }
     .kl-on .kl-reviews-app--capped { max-height: 720px; }
