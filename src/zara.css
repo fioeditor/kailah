@@ -1,4 +1,4 @@
-.kl-on {
+.kl-on, .kl-pk {
     --kl-brown: #632f22;
     --kl-deep: #4a2219;
     --kl-cream: #f6efe8;
@@ -80,27 +80,27 @@
 .kl-on #single-product .js-product-variants .btn-variant.selected { background: var(--kl-brown); border-color: var(--kl-brown); color: #fff; }
 .kl-on.kl-nopick #single-product .js-product-variants .btn-variant.selected { background: transparent; border-color: var(--main-foreground-opacity-30, #d6ccc4); color: var(--main-foreground, var(--kl-ink)); }
 .kl-on.kl-nopick #single-product .js-insta-variation-label { visibility: hidden; }
-.kl-on.kl-need-pick #single-product .js-product-variants { outline: 2px solid var(--kl-brown); outline-offset: 6px; border-radius: 6px; animation: kl-nudge .45s ease-out; }
+.kl-pk.kl-need-pick #single-product .js-product-variants { outline: 2px solid var(--kl-brown); outline-offset: 6px; border-radius: 6px; animation: kl-nudge .45s ease-out; }
 @keyframes kl-nudge { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
-.kl-on.kl-has-picker #single-product .js-product-variants .js-variant-container { flex: 0 0 100%; max-width: 100%; }
-.kl-on.kl-has-picker #single-product .kl-picker-src { display: none !important; }
+.kl-pk.kl-has-picker #single-product .js-product-variants .js-variant-container { flex: 0 0 100%; max-width: 100%; }
+.kl-pk.kl-has-picker #single-product .kl-picker-src { display: none !important; }
 .kl-on.kl-has-picker .kl-yourletter .kl-pick-yes { display: none; }
-.kl-on .kl-picker { margin: 4px 0 16px; }
-.kl-on .kl-picker__title { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--kl-ink); }
-.kl-on .kl-picker__cur b { font-family: var(--kl-serif); font-size: 20px; font-weight: 600; line-height: 1; color: var(--kl-brown); display: inline-block; }
-.kl-on.kl-nopick .kl-picker__cur { display: none; }
-.kl-on .kl-picker__hint { margin: 2px 0 14px; font-family: var(--kl-serif); font-style: italic; font-size: 15px; line-height: 1.4; color: var(--kl-mute); }
-.kl-on .kl-picker__grid { display: grid; grid-template-columns: repeat(9, minmax(0, 38px)); gap: 6px; }
-.kl-on .kl-letter { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid transparent; border-radius: 10px; background: #f6f1ec; color: var(--kl-ink); font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out; }
-.kl-on .kl-letter:focus-visible { outline: 2px solid var(--kl-brown); outline-offset: 2px; }
-.kl-on .kl-letter[aria-pressed="true"] { background: var(--kl-brown); color: #fff; }
-.kl-on .kl-letter--out { cursor: not-allowed; background: transparent; border-color: #efe8e2; color: #c2b5ab; text-decoration: line-through; text-decoration-thickness: 1px; }
+.kl-pk .kl-picker { margin: 4px 0 16px; }
+.kl-pk .kl-picker__title { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--kl-ink); }
+.kl-pk .kl-picker__cur b { font-family: var(--kl-serif); font-size: 20px; font-weight: 600; line-height: 1; color: var(--kl-brown); display: inline-block; }
+.kl-pk.kl-nopick .kl-picker__cur { display: none; }
+.kl-pk .kl-picker__hint { margin: 2px 0 14px; font-family: var(--kl-serif); font-style: italic; font-size: 15px; line-height: 1.4; color: var(--kl-mute); }
+.kl-pk .kl-picker__grid { display: grid; grid-template-columns: repeat(9, minmax(0, 38px)); gap: 6px; }
+.kl-pk .kl-letter { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid transparent; border-radius: 10px; background: #f6f1ec; color: var(--kl-ink); font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out; }
+.kl-pk .kl-letter:focus-visible { outline: 2px solid var(--kl-brown); outline-offset: 2px; }
+.kl-pk .kl-letter[aria-pressed="true"] { background: var(--kl-brown); color: #fff; }
+.kl-pk .kl-letter--out { cursor: not-allowed; background: transparent; border-color: #efe8e2; color: #c2b5ab; text-decoration: line-through; text-decoration-thickness: 1px; }
 @media (hover: hover) {
-    .kl-on .kl-letter:not(:disabled):not([aria-pressed="true"]):hover { background: #fff; border-color: var(--kl-brown); color: var(--kl-brown); }
+    .kl-pk .kl-letter:not(:disabled):not([aria-pressed="true"]):hover { background: #fff; border-color: var(--kl-brown); color: var(--kl-brown); }
 }
 @media (max-width: 359px) {
-    .kl-on .kl-picker__grid { grid-template-columns: repeat(7, minmax(0, 38px)); }
+    .kl-pk .kl-picker__grid { grid-template-columns: repeat(7, minmax(0, 38px)); }
 }
 
 .kl-on #single-product .js-addtocart.btn-primary {
@@ -153,7 +153,7 @@
 .kl-on #single-product .product-thumb img { height: 100%; }
 .kl-on #single-product .product-thumb:hover, .kl-on #single-product .product-thumb.selected { opacity: 1; }
 .kl-on #single-product .product-thumb.selected::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid var(--kl-brown); border-radius: 6px; }
-.kl-on .js-kl-letter.kl-swap { animation: kl-swap .35s var(--kl-ease); }
+.kl-pk .js-kl-letter.kl-swap { animation: kl-swap .35s var(--kl-ease); }
 @keyframes kl-swap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 .kl-on .kl-wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -273,10 +273,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .kl-on.kl-need-pick #single-product .js-product-variants,
-    .kl-on .js-kl-letter.kl-swap,
+    .kl-pk.kl-need-pick #single-product .js-product-variants,
+    .kl-pk .js-kl-letter.kl-swap,
     .kl-on .kl-faq details[open] p { animation: none; }
-    .kl-on .kl-story img, .kl-on .kl-ico, .kl-on .kl-check__list li, .kl-on .kl-cta, .kl-on .kl-letter, .kl-on #single-product .js-addtocart.btn-primary { transition: none; }
+    .kl-on .kl-story img, .kl-on .kl-ico, .kl-on .kl-check__list li, .kl-on .kl-cta, .kl-pk .kl-letter, .kl-on #single-product .js-addtocart.btn-primary { transition: none; }
     .kl-on .kl-story:hover img, .kl-on .kl-check__list li:hover, .kl-on .kl-cta:hover,
     .kl-on .kl-anat__list li:hover .kl-ico { transform: none; }
 }

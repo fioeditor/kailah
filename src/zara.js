@@ -1,7 +1,6 @@
 (function () {
     'use strict';
 
-    var PRODUCT_ID = 226136895;
     var ASSETS = '__ASSETS__';
     var CSS = __CSS__;
     var HTML_BUY = __HTML_BUY__;
@@ -270,12 +269,7 @@
         check();
     }
 
-    function build() {
-        var sp = document.getElementById('single-product');
-        var info = sp && sp.querySelector('.product-info');
-        var footer = document.querySelector('footer.js-footer') || document.querySelector('footer');
-        if (!sp || !info) { reveal(); return; }
-
+    function addStyles() {
         var style = document.createElement('style');
         style.id = 'kl-zara-css';
         style.textContent = CSS;
@@ -284,8 +278,41 @@
         font.rel = 'stylesheet';
         font.href = 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500..700;1,500..600&display=swap';
         document.head.appendChild(font);
+    }
 
-        root.classList.add('kl-on', 'kl-zara', 'kl-nopick');
+    function wirePick() {
+        document.addEventListener('click', function (e) {
+            if (e.target.closest && e.target.closest('#single-product .js-addtocart')) { needPick(e); }
+        }, true);
+        document.addEventListener('submit', function (e) {
+            if (e.target && e.target.id === 'product_form') { needPick(e); }
+        }, true);
+        document.addEventListener('change', function (e) {
+            if (e.target.matches && e.target.matches('.js-variation-option')) {
+                root.classList.remove('kl-nopick', 'kl-need-pick');
+                updateLetter();
+            }
+        }, true);
+    }
+
+    function buildPickerOnly() {
+        if (!document.querySelector('#single-product .js-variation-option')) { reveal(); return; }
+        addStyles();
+        root.classList.add('kl-pk', 'kl-nopick');
+        wirePick();
+        letterPicker();
+        updateLetter();
+        reveal();
+    }
+
+    function build() {
+        var sp = document.getElementById('single-product');
+        var info = sp && sp.querySelector('.product-info');
+        var footer = document.querySelector('footer.js-footer') || document.querySelector('footer');
+        if (!sp || !info) { reveal(); return; }
+
+        addStyles();
+        root.classList.add('kl-on', 'kl-pk', 'kl-zara', 'kl-nopick');
 
         info.insertAdjacentHTML('beforeend', html(HTML_BUY));
         sp.insertAdjacentHTML('afterend', html(HTML_MAIN));
@@ -300,12 +327,7 @@
         }
         frameReviews(0);
 
-        document.addEventListener('click', function (e) {
-            if (e.target.closest && e.target.closest('#single-product .js-addtocart')) { needPick(e); }
-        }, true);
-        document.addEventListener('submit', function (e) {
-            if (e.target && e.target.id === 'product_form') { needPick(e); }
-        }, true);
+        wirePick();
         document.addEventListener('click', function (e) {
             var t = e.target;
             if (!t.closest) { return; }
@@ -318,12 +340,6 @@
                 scrollToPicker();
             }
         });
-        document.addEventListener('change', function (e) {
-            if (e.target.matches && e.target.matches('.js-variation-option')) {
-                root.classList.remove('kl-nopick', 'kl-need-pick');
-                updateLetter();
-            }
-        }, true);
 
         if (window.MutationObserver) {
             var queued = false;
@@ -344,11 +360,17 @@
         reveal();
     }
 
+    var PAGES = {
+        226136895: build,
+        226142573: buildPickerOnly
+    };
+
     function start() {
-        if (root.classList.contains('kl-on')) { reveal(); return; }
-        if (productId() !== PRODUCT_ID) { reveal(); return; }
+        if (root.classList.contains('kl-pk')) { reveal(); return; }
+        var page = PAGES[productId()];
+        if (!page) { reveal(); return; }
         try {
-            build();
+            page();
         } catch (err) {
             reveal();
             if (window.console) { console.error('[kailah-zara]', err); }
