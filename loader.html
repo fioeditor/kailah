@@ -1,7 +1,3 @@
-<!-- Kailah · Colar Zara. Paste in: Configurações > Códigos externos > "Para a loja".
-     Only acts on /produtos/colar-zara1/. It hides the original product block for at most 2.5 s
-     while the page script loads; if the script fails, the original page shows normally.
-     To remove the new layout, delete this snippet. -->
 <script>
 (function () {
   if (!/^\/produtos\/colar-zara1\/?$/.test(location.pathname)) { return; }
@@ -12,8 +8,6 @@
   d.classList.add('kl-loading');
   setTimeout(function () { d.classList.remove('kl-loading'); }, 2500);
   var j = document.createElement('script');
-  /* jsDelivr tells browsers to keep the file for 7 days; the hourly stamp makes visitors
-     pick up a new published version within an hour. */
   j.src = 'https://cdn.jsdelivr.net/gh/fioeditor/kailah@1/dist/kailah-zara.js?h=' + Math.floor(Date.now() / 3600000);
   j.async = true;
   j.onerror = function () { d.classList.remove('kl-loading'); };

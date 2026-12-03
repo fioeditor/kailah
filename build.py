@@ -1,8 +1,3 @@
-"""Builds dist/kailah-zara.js from src/ (zara.js + zara.css + zara.html).
-
-    python build.py                 # assets from the published jsDelivr version (@1)
-    python build.py --assets URL    # another base URL for assets/ (tests)
-"""
 import json
 import pathlib
 import re

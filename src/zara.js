@@ -1,9 +1,3 @@
-/* Kailah · Colar Zara product page.
-   Loaded by the store's "Códigos externos > Para a loja" field (see loader.html).
-   Runs only on the Zara product page. It keeps the theme's real purchase flow
-   (gallery, letter picker, price, discount app, quantity, add to cart, shipping)
-   and only reorders and restyles it, then adds the page sections around it.
-   Without this script the theme page shows as it is. */
 (function () {
     'use strict';
 
@@ -22,7 +16,7 @@
     function productId() {
         try {
             if (window.LS && LS.product && LS.product.id) { return Number(LS.product.id); }
-        } catch (e) { /* LS not ready */ }
+        } catch (e) {}
         var sp = document.querySelector('#single-product[data-variants]');
         var m = sp && sp.getAttribute('data-variants').match(/"product_id":(\d+)/);
         return m ? Number(m[1]) : null;
@@ -39,8 +33,6 @@
         if (picker) { picker.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     }
 
-    /* The theme always preselects the first letter. Here nothing looks chosen until
-       the visitor picks one, and a purchase without a letter is stopped and nudged. */
     function needPick(e) {
         if (!root.classList.contains('kl-nopick')) { return; }
         e.preventDefault();
@@ -65,6 +57,63 @@
             void el.offsetWidth;
             el.classList.add('kl-swap');
         });
+        syncPicker();
+    }
+
+    function stockByLetter() {
+        var map = {};
+        try {
+            var sp = document.getElementById('single-product');
+            JSON.parse(sp.getAttribute('data-variants')).forEach(function (v) {
+                if (v.option0) { map[v.option0] = !!v.available; }
+            });
+        } catch (e) {}
+        return map;
+    }
+
+    function letterPicker() {
+        var select = document.querySelector('#single-product .js-variation-option');
+        var group = select && select.closest('.form-group');
+        if (!group || document.querySelector('.kl-picker')) { return; }
+        var stock = stockByLetter();
+        var box = document.createElement('div');
+        box.className = 'kl-picker';
+        box.innerHTML = '<p class="kl-picker__hint">A sua ou a de quem você ama</p>' +
+            '<p class="kl-picker__title" id="kl-picker-title">Escolha sua inicial<span class="kl-picker__cur">: <b class="js-kl-letter"></b></span></p>' +
+            '<div class="kl-picker__grid" role="group" aria-labelledby="kl-picker-title"></div>';
+        var grid = box.querySelector('.kl-picker__grid');
+        Array.prototype.forEach.call(select.options, function (opt) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'kl-letter';
+            b.textContent = opt.text.trim();
+            b.setAttribute('data-value', opt.value);
+            b.setAttribute('aria-pressed', 'false');
+            if (stock[opt.value] === false) {
+                b.disabled = true;
+                b.classList.add('kl-letter--out');
+                b.setAttribute('aria-label', opt.text.trim() + ', esgotada');
+            }
+            grid.appendChild(b);
+        });
+        grid.addEventListener('click', function (e) {
+            var b = e.target.closest && e.target.closest('.kl-letter');
+            if (!b || b.disabled) { return; }
+            select.value = b.getAttribute('data-value');
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        group.parentNode.insertBefore(box, group);
+        group.classList.add('kl-picker-src');
+        root.classList.add('kl-has-picker');
+    }
+
+    function syncPicker() {
+        var select = document.querySelector('#single-product .js-variation-option');
+        var picked = !root.classList.contains('kl-nopick');
+        each('.kl-letter', function (b) {
+            var on = picked && select && b.getAttribute('data-value') === select.value;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
     }
 
     function money(text) {
@@ -76,8 +125,6 @@
         return 'R$ ' + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + parts[1];
     }
 
-    /* "Você economiza" line, read from the prices the discount app itself shows.
-       It hides itself if the app changes its markup. */
     function updateSavings() {
         var out = document.querySelector('.js-kl-save');
         if (!out) { return; }
@@ -102,7 +149,6 @@
         out.hidden = false;
     }
 
-    /* Gallery: photo counter and the chosen letter over the main image. */
     function galleryChips(tries) {
         var gal = document.querySelector('#single-product .js-swiper-product');
         if (!gal) { return; }
@@ -127,9 +173,6 @@
         sw.on('slideChange', show);
     }
 
-    /* The reviews app (Avalie) renders a cross-origin iframe in the before_footer slot, later than
-       this script. Its inside cannot be styled; the slot gets a framed block with a capped height
-       and a "ver todas" toggle. It already sits right before the FAQ, as in the reference layout. */
     function frameReviews(tries) {
         var slot = document.querySelector('[data-slot="before_footer"]');
         var frame = slot && slot.querySelector('iframe');
@@ -153,9 +196,6 @@
         });
     }
 
-    /* Stories: a 3-column row on desktop; on phones a one-by-one carousel that moves on its own
-       every STORY_INTERVAL ms. It pauses while touched, off screen, in a hidden tab, and for a few
-       seconds after a manual swipe; it never runs with reduced motion. */
     function storiesCarousel() {
         var track = document.querySelector('.js-kl-stories');
         var dots = document.querySelectorAll('.js-kl-dots .kl-dot');
@@ -196,8 +236,6 @@
         }, STORY_INTERVAL);
     }
 
-    /* Soft entrance for section content: content is visible by default and only fades up once
-       when it scrolls in (the class is added by JS, so without it nothing stays hidden). */
     function softReveal() {
         if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
         var items = document.querySelectorAll('.kl-main .kl-reveal, .kl-end .kl-reveal');
@@ -218,8 +256,6 @@
         }
     }
 
-    /* The theme's fixed header slides in on scroll down and out on scroll up, which flickers
-       when the visitor moves back and forth. Here it shows once past the top and stays. */
     function stableHeader() {
         var shown = false;
         function check() {
@@ -298,6 +334,7 @@
             }).observe(info, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
         }
 
+        letterPicker();
         updateLetter();
         updateSavings();
         galleryChips(0);
@@ -313,7 +350,6 @@
         try {
             build();
         } catch (err) {
-            /* Never leave the page hidden because of an error here. */
             reveal();
             if (window.console) { console.error('[kailah-zara]', err); }
         }
