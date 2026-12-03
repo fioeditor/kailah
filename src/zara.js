@@ -78,8 +78,8 @@
         var stock = stockByLetter();
         var box = document.createElement('div');
         box.className = 'kl-picker';
-        box.innerHTML = '<p class="kl-picker__hint">A sua ou a de quem você ama</p>' +
-            '<p class="kl-picker__title" id="kl-picker-title">Escolha sua inicial<span class="kl-picker__cur">: <b class="js-kl-letter"></b></span></p>' +
+        box.innerHTML = '<p class="kl-picker__title" id="kl-picker-title">Escolha sua inicial<span class="kl-picker__cur"><b class="js-kl-letter"></b></span></p>' +
+            '<p class="kl-picker__hint">a sua ou a de quem você ama</p>' +
             '<div class="kl-picker__grid" role="group" aria-labelledby="kl-picker-title"></div>';
         var grid = box.querySelector('.kl-picker__grid');
         Array.prototype.forEach.call(select.options, function (opt) {
