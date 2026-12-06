@@ -59,6 +59,14 @@
 /* The Box page replaces the theme's product block, related products and the reviews app slot. */
 .kl-bx #single-product, .kl-bx #related-products, .kl-bx #reviewsapp,
 .kl-bx #nube-sdk-slot-before_footer, .kl-bx [data-slot="before_footer"] { display: none !important; }
+/* On this page the shipping app's strip under the menu announces the launch instead.
+   Pure CSS, so it holds whenever the app renders its slot. */
+.kl-bx [data-slot="after_header"] > * { display: none !important; }
+.kl-bx [data-slot="after_header"]::before {
+    content: "Lançamento de Natal · unidades limitadas";
+    display: block; padding: 15px 16px; background: #632f22; color: #fffcf8;
+    font: 600 13px/1.3 Barlow, "Helvetica Neue", Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; text-align: center;
+}
 
 .kl-bx .kl-box {
     position: relative;
@@ -306,11 +314,13 @@
 @media (max-width: 860px) {
     .kl-bx .kl-bx-spread { grid-template-columns: 1fr; padding: 0 0 56px; }
     .kl-bx .kl-bx-spread::before { display: none; }
-    .kl-bx .kl-bx-page--left { position: static; padding: 18px 18px 0; }
+    .kl-bx .kl-bx-page--left { position: static; padding: 0; }
+    .kl-bx .kl-bx-print--stage { padding: 0; box-shadow: none; }
+    .kl-bx .kl-bx-print--stage .kl-bx-corner { display: none; }
     .kl-bx .kl-bx-page--left > * { max-width: none; }
-    .kl-bx .kl-bx-stage { aspect-ratio: 1; }
+    .kl-bx .kl-bx-stage { aspect-ratio: 4 / 5; }
     .kl-bx .kl-bx-page--right { padding: 30px 20px 0; }
-    .kl-bx .kl-bx-thumbs { gap: 7px; margin-top: 14px; }
+    .kl-bx .kl-bx-thumbs { gap: 7px; margin-top: 12px; padding: 0 14px; }
     .kl-bx .kl-bx-love { grid-template-columns: 1fr; gap: 30px; padding: 64px 20px 72px; }
     .kl-bx .kl-bx-inside, .kl-bx .kl-bx-duo, .kl-bx .kl-bx-proof { padding: 64px 20px 80px; }
     .kl-bx .kl-bx-score { width: 100%; }
