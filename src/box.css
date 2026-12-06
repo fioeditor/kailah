@@ -64,7 +64,7 @@
 .kl-bx [data-slot="after_header"] > * { display: none !important; }
 .kl-bx [data-slot="after_header"]::before {
     content: "Lançamento de Natal · unidades limitadas";
-    display: block; padding: 15px 16px; background: #632f22; color: #fffcf8;
+    display: block; flex: 1 1 100%; box-sizing: border-box; width: 100%; padding: 15px 16px; background: #632f22; color: #fffcf8;
     font: 600 13px/1.3 Barlow, "Helvetica Neue", Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; text-align: center;
 }
 
