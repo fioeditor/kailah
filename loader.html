@@ -1,6 +1,9 @@
 <script>
 (function () {
-  if (!/^\/produtos\/(colar-zara1|colar-zara-rodio|colar-liv-banhado-a-ouro-18k|colar-bella-colar-inicial)\/?$/.test(location.pathname)) { return; }
+  var p = location.pathname, file = '';
+  if (/^\/produtos\/(colar-zara1|colar-zara-rodio|colar-liv-banhado-a-ouro-18k|colar-bella-colar-inicial)\/?$/.test(p)) { file = 'kailah-zara'; }
+  else if (/^\/produtos\/box-3d-1r4tx\/?$/.test(p)) { file = 'kailah-box'; }
+  if (!file) { return; }
   var d = document.documentElement;
   var s = document.createElement('style');
   s.textContent = 'html.kl-loading #single-product{opacity:0}';
@@ -8,7 +11,7 @@
   d.classList.add('kl-loading');
   setTimeout(function () { d.classList.remove('kl-loading'); }, 2500);
   var j = document.createElement('script');
-  j.src = 'https://cdn.jsdelivr.net/gh/fioeditor/kailah@1/dist/kailah-zara.js?h=' + Math.floor(Date.now() / 3600000);
+  j.src = 'https://cdn.jsdelivr.net/gh/fioeditor/kailah@1/dist/' + file + '.js?h=' + Math.floor(Date.now() / 3600000);
   j.async = true;
   j.onerror = function () { d.classList.remove('kl-loading'); };
   (document.head || d).appendChild(j);

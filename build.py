@@ -17,6 +17,11 @@ def blocks(text):
     return parts
 
 
+def minify_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    return re.sub(r"\s*\n\s*", "\n", css).strip()
+
+
 def main():
     assets = ASSETS
     if "--assets" in sys.argv:
@@ -24,9 +29,8 @@ def main():
     js = (ROOT / "src" / "zara.js").read_text(encoding="utf-8")
     css = (ROOT / "src" / "zara.css").read_text(encoding="utf-8")
     parts = blocks((ROOT / "src" / "zara.html").read_text(encoding="utf-8"))
-    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-    css = re.sub(r"\s*\n\s*", "\n", css).strip()
-    out = (js.replace("'__ASSETS__'", json.dumps(assets))
+    css = minify_css(css)
+    out =(js.replace("'__ASSETS__'", json.dumps(assets))
              .replace("__CSS__", json.dumps(css, ensure_ascii=False))
              .replace("__HTML_BUY__", json.dumps(parts["buy"], ensure_ascii=False))
              .replace("__HTML_MAIN__", json.dumps(parts["main"], ensure_ascii=False))
@@ -37,6 +41,17 @@ def main():
     dist.mkdir(exist_ok=True)
     (dist / "kailah-zara.js").write_text(out, encoding="utf-8", newline="\n")
     print("dist/kailah-zara.js", len(out.encode("utf-8")), "bytes, assets:", assets)
+
+    box_css = minify_css((ROOT / "src" / "box.css").read_text(encoding="utf-8"))
+    box_html = (ROOT / "src" / "box.html").read_text(encoding="utf-8")
+    box = ((ROOT / "src" / "box.js").read_text(encoding="utf-8")
+           .replace("'__ASSETS__'", json.dumps(assets))
+           .replace("= __CSS__", "= " + json.dumps(box_css, ensure_ascii=False))
+           .replace("= __HTML__", "= " + json.dumps(box_html, ensure_ascii=False)))
+    if "= __CSS__" in box or "= __HTML__" in box:
+        sys.exit("placeholder left in box output")
+    (dist / "kailah-box.js").write_text(box, encoding="utf-8", newline="\n")
+    print("dist/kailah-box.js", len(box.encode("utf-8")), "bytes")
 
 
 if __name__ == "__main__":
