@@ -88,8 +88,8 @@
             b.textContent = opt.text.trim();
             b.setAttribute('data-value', opt.value);
             b.setAttribute('aria-pressed', 'false');
+            // Sold-out letters stay selectable: choosing one is what makes the Cheguei app show "Lista de espera".
             if (stock[opt.value] === false) {
-                b.disabled = true;
                 b.classList.add('kl-letter--out');
                 b.setAttribute('aria-label', opt.text.trim() + ', esgotada');
             }
@@ -97,7 +97,7 @@
         });
         grid.addEventListener('click', function (e) {
             var b = e.target.closest && e.target.closest('.kl-letter');
-            if (!b || b.disabled) { return; }
+            if (!b) { return; }
             select.value = b.getAttribute('data-value');
             select.dispatchEvent(new Event('change', { bubbles: true }));
         });

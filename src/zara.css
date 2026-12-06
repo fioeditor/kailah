@@ -95,9 +95,15 @@
 .kl-pk .kl-letter { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid transparent; border-radius: 10px; background: #f6f1ec; color: var(--kl-ink); font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out; }
 .kl-pk .kl-letter:focus-visible { outline: 2px solid var(--kl-brown); outline-offset: 2px; }
 .kl-pk .kl-letter[aria-pressed="true"] { background: var(--kl-brown); color: #fff; }
-.kl-pk .kl-letter--out { cursor: not-allowed; background: transparent; border-color: #efe8e2; color: #c2b5ab; text-decoration: line-through; text-decoration-thickness: 1px; }
+.kl-pk .kl-letter--out { background: transparent; border-color: #efe8e2; color: #c2b5ab; text-decoration: line-through; text-decoration-thickness: 1px; }
+.kl-pk .kl-letter--out[aria-pressed="true"] { background: transparent; border-color: var(--kl-brown); color: var(--kl-brown); }
+.kl-pk:not(.kl-on) #single-product #product_form { display: flex; flex-direction: column; }
+.kl-pk:not(.kl-on) #single-product #product_form > .js-nubesdk-slot:has(> [data-slot="after_product_detail_add_to_cart"]) { order: 1; }
+.kl-pk:not(.kl-on) #single-product #product_form > [data-slot="after_add_to_cart_pdp"],
+.kl-pk:not(.kl-on) #single-product #product_form > .js-added-to-cart-product-message { order: 2; }
+.kl-on #single-product #product_form > .js-nubesdk-slot:has(> [data-slot="after_product_detail_add_to_cart"]) { order: 25; }
 @media (hover: hover) {
-    .kl-pk .kl-letter:not(:disabled):not([aria-pressed="true"]):hover { background: #fff; border-color: var(--kl-brown); color: var(--kl-brown); }
+    .kl-pk .kl-letter:not([aria-pressed="true"]):hover { background: #fff; border-color: var(--kl-brown); color: var(--kl-brown); }
 }
 @media (max-width: 359px) {
     .kl-pk .kl-picker__grid { grid-template-columns: repeat(7, minmax(0, 38px)); }
