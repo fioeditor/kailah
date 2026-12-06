@@ -255,6 +255,7 @@
     .kl-bx .kl-bx-spread::before { display: none; }
     .kl-bx .kl-bx-page--left { position: static; padding: 18px 18px 0; }
     .kl-bx .kl-bx-page--left > * { max-width: none; }
+    .kl-bx .kl-bx-stage { aspect-ratio: 1; }
     .kl-bx .kl-bx-page--right { padding: 30px 20px 0; }
     .kl-bx .kl-bx-stage-cap { margin-top: 10px; font-size: 23px; }
     .kl-bx .kl-bx-thumbs { gap: 7px; margin-top: 14px; }
