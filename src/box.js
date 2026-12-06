@@ -405,7 +405,7 @@
                 io.unobserve(e.target);
             });
         }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
-        $$('.kl-box .kl-bx-print:not(.kl-bx-print--opt):not(.kl-bx-print--stage), .kl-box .kl-bx-rv').forEach(function (p) {
+        $$('.kl-box .kl-bx-print:not(.kl-bx-print--opt):not(.kl-bx-print--stage), .kl-box .kl-bx-rv, .kl-box .kl-bx-item, .kl-box .kl-bx-love').forEach(function (p) {
             if (p.getBoundingClientRect().top < window.innerHeight) { return; }
             p.classList.add('is-pre');
             io.observe(p);
