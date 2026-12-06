@@ -204,12 +204,12 @@
 .kl-bx .kl-bx-parc { font-size: 15px; color: var(--bx-fg2); }
 .kl-bx .kl-bx-items { margin-top: 12px !important; font-size: 15px; color: var(--bx-fg2); }
 .kl-bx .kl-bx-items b { font-weight: 600; color: var(--bx-fg); }
-.kl-bx .kl-bx-ship { margin-top: 16px; font-size: 14.5px; color: var(--bx-fg2); }
+.kl-bx .kl-bx-ship { margin-top: 16px; padding: 11px 14px 13px; border: 1px solid #e6d3bd; border-radius: 8px; background: var(--bx-paper); font-size: 14.5px; color: var(--bx-fg2); }
 .kl-bx .kl-bx-ship b { color: var(--bx-fg); }
 .kl-bx .kl-bx-bar { height: 4px; margin-top: 8px; border-radius: 999px; background: #e8d9cc; overflow: hidden; }
 .kl-bx .kl-bx-bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--bx-cta-bg); transition: width .45s var(--bx-out); }
 
-.kl-bx .kl-bx-note { margin-top: 16px !important; padding: 9px 12px; border-radius: 6px; background: #f5ede4; color: var(--bx-fg2); font-size: 14px; line-height: 1.4; }
+.kl-bx .kl-bx-note { margin-top: 10px !important; padding: 11px 14px; border: 1px solid #e6d3bd; border-radius: 8px; background: var(--bx-paper); color: var(--bx-fg2); font-size: 14px; line-height: 1.4; }
 .kl-bx .kl-bx-note b { color: var(--bx-brown); font-weight: 600; }
 
 .kl-bx .kl-bx-cta {
