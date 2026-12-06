@@ -8,8 +8,8 @@
     var BOX_PRODUCT = 385569694;
     // Native Nuvemshop kits (Box + colar). Price, installments and letter stock come from the kit pages.
     var KITS = {
-        zara: { url: '/produtos/box-zara-1cc21/', colar: 226136895, name: 'Colar Zara', photo: 'zara.jpg' },
-        liv: { url: '/produtos/box-liv-n5116/', colar: 346640751, name: 'Colar Liv', photo: 'liv.jpg' }
+        zara: { url: '/produtos/box-zara-1cc21/', colar: 226136895, name: 'Colar Zara', short: 'Zara', photo: 'zara.jpg' },
+        liv: { url: '/produtos/box-liv-n5116/', colar: 346640751, name: 'Colar Liv', short: 'Liv', photo: 'liv.jpg' }
     };
     var FREE_SHIPPING = 250;
     var WHATSAPP = 'https://wa.me/5515936182043';
@@ -130,7 +130,7 @@
         var extras = state.extras.filter(function (x) { return x.input.checked; }).map(function (x) { return x.name; });
         var colarTx = state.colar ? KITS[state.colar].name + (state.letter ? ' com a letra ' + state.letter : ' com a inicial') : 'colar com a inicial';
         $('.js-bx-items').innerHTML = 'No seu box: <b>' + colarTx + ', foto Polaroid, porta-joias e a caixa</b>' + (extras.length ? ' + ' + extras.join(', ') : '');
-        $('.js-bx-letter-tx').textContent = state.letter ? 'letra ' + state.letter : 'nenhuma ainda';
+        writeCaption(state.colar && state.letter ? KITS[state.colar].short + ', letra ' + state.letter + ', para ela' : '');
 
         var missing = FREE_SHIPPING - t;
         var shipTx = $('.js-bx-ship-tx'), bar = $('.js-bx-bar');
@@ -143,6 +143,18 @@
         var ready = !!(kit && state.letter);
         $('.js-bx-cta').setAttribute('aria-disabled', ready ? 'false' : 'true');
         if (ready && !state.busy) { setMsg(''); }
+    }
+
+    // The caption under the letters is written by hand each time the choice changes.
+    function writeCaption(text) {
+        var el = $('.js-bx-caption');
+        if (el.textContent === text) { return; }
+        el.textContent = text;
+        el.classList.remove('is-writing');
+        if (text) {
+            void el.offsetWidth;
+            el.classList.add('is-writing');
+        }
     }
 
     function setMsg(text, isHtml) {
@@ -339,6 +351,7 @@
             t.addEventListener('click', function () {
                 $$('.kl-bx-thumb').forEach(function (x) { x.setAttribute('aria-current', 'false'); });
                 t.setAttribute('aria-current', 'true');
+                $('.js-bx-stage-cap').textContent = t.getAttribute('data-cap') || '';
                 if (t.getAttribute('data-video')) {
                     photo.hidden = true;
                     video.hidden = false;
@@ -379,6 +392,27 @@
         }, { threshold: 0 }).observe($('.js-bx-total'));
     }
 
+    function mountPrints() {
+        $$('.kl-box .kl-bx-print').forEach(function (p) {
+            p.insertAdjacentHTML('beforeend', '<i class="kl-bx-corner kl-bx-corner--tl"></i><i class="kl-bx-corner kl-bx-corner--tr"></i><i class="kl-bx-corner kl-bx-corner--br"></i><i class="kl-bx-corner kl-bx-corner--bl"></i>');
+        });
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+        // Prints further down settle into their corners once, as they reach the viewport.
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) { return; }
+                e.target.classList.add('is-in');
+                e.target.classList.remove('is-pre');
+                io.unobserve(e.target);
+            });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+        $$('.kl-box .kl-bx-print:not(.kl-bx-print--opt):not(.kl-bx-print--stage)').forEach(function (p) {
+            if (p.getBoundingClientRect().top < window.innerHeight) { return; }
+            p.classList.add('is-pre');
+            io.observe(p);
+        });
+    }
+
     function addStyles() {
         var style = document.createElement('style');
         style.id = 'kl-box-css';
@@ -386,7 +420,7 @@
         document.head.appendChild(style);
         var font = document.createElement('link');
         font.rel = 'stylesheet';
-        font.href = 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500..600;1,500&display=swap';
+        font.href = 'https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap';
         document.head.appendChild(font);
     }
 
@@ -409,6 +443,7 @@
         $$('.js-bx-goto').forEach(function (b) {
             b.addEventListener('click', function () { $('#kl-bx-compra').scrollIntoView({ behavior: smooth(), block: 'start' }); });
         });
+        mountPrints();
         wireGallery();
         wireSticky();
         update();
