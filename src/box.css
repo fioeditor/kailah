@@ -230,11 +230,13 @@
 .kl-bx .kl-bx-love__tx h2 { max-width: 11.5em; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.06; letter-spacing: -.02em; color: #fffcf8; }
 .kl-bx .kl-bx-love__tx p:not(.kl-bx-love__kick) { max-width: 30em; margin-top: 20px; font-size: 18.5px; color: rgba(255, 252, 248, .82); }
 .kl-bx .kl-bx-love__tx::before { content: ""; display: block; width: 96px; height: 1px; margin-bottom: 24px; background: linear-gradient(90deg, #92653b, #e3c48d 28%, transparent); transform-origin: left; }
-@media (prefers-reduced-motion: no-preference) {
-    .kl-bx .kl-bx-entered { animation: kl-bx-section-in .42s var(--bx-out); }
-    .kl-bx .kl-bx-love__tx.kl-bx-entered::before { animation: kl-bx-gold-rule .72s var(--bx-out) both; }
+@media screen and (prefers-reduced-motion: no-preference) {
+    .kl-bx .kl-bx-reveal-pending:not(:focus-within) { opacity: 0; pointer-events: none; }
+    .kl-bx .kl-bx-entered { animation: kl-bx-section-in .55s var(--bx-out); }
+    .kl-bx .kl-bx-entered:focus-within { opacity: 1 !important; transform: none !important; }
+    .kl-bx .kl-bx-love.kl-bx-entered .kl-bx-love__tx::before { animation: kl-bx-gold-rule .72s var(--bx-out) both; }
 }
-@keyframes kl-bx-section-in { from { transform: translateY(8px); opacity: .68; } to { transform: translateY(0); opacity: 1; } }
+@keyframes kl-bx-section-in { from { transform: translateY(14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes kl-bx-gold-rule { from { transform: scaleX(.16); opacity: .45; } to { transform: scaleX(1); opacity: 1; } }
 
 /* Inside the box: an album page of four prints in different sizes */

@@ -464,15 +464,15 @@
         if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
         var observer = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-                if (entry.intersectionRatio < .25) { return; }
-                var heading = entry.target;
-                var section = heading.closest('.kl-bx-love__tx, section:not(.kl-bx-spread)') || heading;
-                section.classList.add('kl-bx-entered');
-                observer.unobserve(heading);
+                if (!entry.isIntersecting) { return; }
+                var section = entry.target;
+                section.classList.replace('kl-bx-reveal-pending', 'kl-bx-entered');
+                observer.unobserve(section);
             });
-        }, { threshold: .25 });
-        $$('.kl-box .kl-bx-title, .kl-box .kl-bx-band > section:not(.kl-bx-spread) h2').forEach(function (heading) {
-            observer.observe(heading);
+        }, { rootMargin: '0px 0px -56px 0px' });
+        $$('.kl-box .kl-bx-title, .kl-box .kl-bx-band > section:not(.kl-bx-spread)').forEach(function (section) {
+            section.classList.add('kl-bx-reveal-pending');
+            observer.observe(section);
         });
     }
 
