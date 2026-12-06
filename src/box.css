@@ -60,7 +60,7 @@
 .kl-bx .kl-bx-spread { position: relative; display: grid; grid-template-columns: 1fr 1fr; max-width: 1280px; margin: 0 auto; padding: 48px 0 72px; }
 .kl-bx .kl-bx-spread::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 40px); width: 80px; background: linear-gradient(90deg, transparent, rgba(12, 5, 3, .38) 48%, rgba(255, 230, 200, .05) 52%, transparent); pointer-events: none; }
 .kl-bx .kl-bx-page { min-width: 0; padding: 0 64px; }
-.kl-bx .kl-bx-page--left { position: sticky; top: 90px; align-self: start; }
+.kl-bx .kl-bx-page--left { position: sticky; top: 108px; align-self: start; }
 .kl-bx .kl-bx-page--left > * { max-width: calc((100svh - 290px) * .8 + 16px); margin-inline: auto; }
 .kl-bx .kl-bx-stage { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #1d0f0a; }
 .kl-bx .kl-bx-stage video, .kl-bx .kl-bx-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -210,10 +210,11 @@
 .kl-bx .kl-bx-sheet :focus-visible { outline-color: var(--bx-brown); }
 .kl-bx .kl-bx-sheet__in { max-width: 860px; margin: 0 auto; padding: 96px 32px 104px; }
 .kl-bx .kl-bx-how { display: grid; gap: 22px; margin-top: 30px !important; padding: 0; list-style: none; counter-reset: how; }
-.kl-bx .kl-bx-how li { display: grid; grid-template-columns: 52px 1fr; gap: 6px; align-items: baseline; font-size: 18px; color: #4b3b34; counter-increment: how; }
-.kl-bx .kl-bx-how li::before { content: counter(how); font-family: var(--bx-hand); font-size: 46px; font-weight: 600; line-height: .7; color: var(--bx-brown); }
+.kl-bx .kl-bx-how li { position: relative; padding-left: 52px; font-size: 18px; color: #4b3b34; counter-increment: how; }
+.kl-bx .kl-bx-how li::before { content: counter(how); position: absolute; left: 0; top: .1em; font-family: var(--bx-hand); font-size: 46px; font-weight: 600; line-height: .7; color: var(--bx-brown); }
 .kl-bx .kl-bx-how b { color: var(--bx-ink); }
-.kl-bx .kl-bx-how__wa { margin: 0 -18px !important; padding: 16px 18px; background: rgba(31, 122, 77, .1); }
+.kl-bx .kl-bx-how li.kl-bx-how__wa { margin: 0 -18px !important; padding: 16px 18px 16px 70px; background: rgba(31, 122, 77, .1); }
+.kl-bx .kl-bx-how li.kl-bx-how__wa::before { left: 18px; top: calc(16px + .1em); }
 .kl-bx .kl-bx-how__wa b { color: var(--bx-wa); }
 .kl-bx .kl-bx-care { margin: 88px 0; }
 .kl-bx .kl-bx-care dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 26px !important; }
@@ -276,7 +277,8 @@
     .kl-bx .kl-bx-opt__nm { font-size: 20px; }
     .kl-bx .kl-bx-grid-l { grid-template-columns: repeat(7, minmax(0, 1fr)); }
     .kl-bx .kl-bx-price { font-size: 38px; }
-    .kl-bx .kl-bx-how li { grid-template-columns: 40px 1fr; font-size: 17px; }
+    .kl-bx .kl-bx-how li { padding-left: 40px; font-size: 17px; }
+    .kl-bx .kl-bx-how li.kl-bx-how__wa { padding-left: 58px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .kl-bx .kl-bx-print.is-pre { opacity: 1; transform: none; }
