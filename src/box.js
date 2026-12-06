@@ -350,6 +350,8 @@
     function wireGallery() {
         var video = $('.js-bx-video'), photo = $('.js-bx-photo'), sound = $('.js-bx-sound');
         var stage = $('.kl-bx-stage');
+        var videoTools = $('.kl-bx-video-tools', stage);
+        var videoToggle = $('.js-bx-video-toggle', videoTools);
         var strip = $('.kl-bx-thumbs');
         var thumbs = $$('.kl-bx-thumb', strip);
         var current = 0;
@@ -357,8 +359,39 @@
         var rail = $('.kl-bx-scroll');
         var slider = $('input', rail);
         var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var wantsVideo = !motion.matches;
+        var videoInView = !('IntersectionObserver' in window);
         var photoDirection = 1;
         var photoTransition;
+        function syncVideo() {
+            if (!wantsVideo || !videoInView || video.hidden || document.hidden) {
+                video.pause();
+                return;
+            }
+            if (video.paused) {
+                var play = video.play();
+                if (play && play.catch) { play.catch(function () {}); }
+            }
+        }
+        function updateVideoToggle() {
+            videoToggle.setAttribute('aria-label', video.paused ? 'Reproduzir vídeo' : 'Pausar vídeo');
+            $('.js-bx-play-icon', videoToggle).toggleAttribute('hidden', !video.paused);
+            $('.js-bx-pause-icon', videoToggle).toggleAttribute('hidden', video.paused);
+        }
+        video.addEventListener('play', updateVideoToggle);
+        video.addEventListener('pause', updateVideoToggle);
+        videoToggle.addEventListener('click', function () {
+            wantsVideo = video.paused;
+            syncVideo();
+        });
+        document.addEventListener('visibilitychange', syncVideo);
+        if (!videoInView) {
+            new IntersectionObserver(function (entries) {
+                videoInView = entries[0].intersectionRatio >= .25;
+                syncVideo();
+            }, { threshold: .25 }).observe(stage);
+        }
+        syncVideo();
         photo.addEventListener('load', function () {
             if (photo.hidden || motion.matches || !photo.animate) { return; }
             photoTransition = photo.animate([
@@ -368,7 +401,11 @@
         });
         if (motion.addEventListener) {
             motion.addEventListener('change', function () {
-                if (motion.matches && photoTransition) { photoTransition.cancel(); }
+                if (motion.matches) {
+                    wantsVideo = false;
+                    syncVideo();
+                    if (photoTransition) { photoTransition.cancel(); }
+                }
             });
         }
         function updateCount() {
@@ -394,14 +431,12 @@
             var thumb = thumbs[current];
             thumbs.forEach(function (t) { t.setAttribute('aria-current', String(t === thumb)); });
             var isVideo = thumb.hasAttribute('data-video');
-            video.hidden = sound.hidden = !isVideo;
+            video.hidden = videoTools.hidden = !isVideo;
             photo.hidden = isVideo;
+            syncVideo();
             if (isVideo) {
                 if (photoTransition) { photoTransition.cancel(); }
-                var play = video.play();
-                if (play && play.catch) { play.catch(function () {}); }
             } else {
-                video.pause();
                 var nextPhoto = thumb.getAttribute('data-img');
                 if (photo.getAttribute('src') !== nextPhoto || direction) {
                     if (photoTransition) { photoTransition.cancel(); }
@@ -435,10 +470,6 @@
             sound.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
             $('.js-bx-sound-tx').textContent = video.muted ? 'Ativar som' : 'Tirar som';
             $('.js-bx-wave').setAttribute('opacity', video.muted ? '.25' : '1');
-            if (!video.muted) {
-                var p = video.play();
-                if (p && p.catch) { p.catch(function () {}); }
-            }
         });
     }
 
