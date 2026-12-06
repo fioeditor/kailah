@@ -351,7 +351,6 @@
             t.addEventListener('click', function () {
                 $$('.kl-bx-thumb').forEach(function (x) { x.setAttribute('aria-current', 'false'); });
                 t.setAttribute('aria-current', 'true');
-                $('.js-bx-stage-cap').textContent = t.getAttribute('data-cap') || '';
                 if (t.getAttribute('data-video')) {
                     photo.hidden = true;
                     video.hidden = false;
