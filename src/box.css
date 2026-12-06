@@ -231,13 +231,38 @@
 .kl-bx .kl-bx-love__tx p:not(.kl-bx-love__kick) { max-width: 30em; margin-top: 20px; font-size: 18.5px; color: rgba(255, 252, 248, .82); }
 .kl-bx .kl-bx-love__tx::before { content: ""; display: block; width: 96px; height: 1px; margin-bottom: 24px; background: linear-gradient(90deg, #92653b, #e3c48d 28%, transparent); transform-origin: left; }
 @media screen and (prefers-reduced-motion: no-preference) {
+    .kl-bx .kl-box { --bx-reveal-ease: cubic-bezier(.28, .52, .28, 1); }
     .kl-bx .kl-bx-reveal-pending:not(:focus-within) { opacity: 0; pointer-events: none; }
-    .kl-bx .kl-bx-entered { animation: kl-bx-section-in .55s var(--bx-out); }
-    .kl-bx .kl-bx-entered:focus-within { opacity: 1 !important; transform: none !important; }
-    .kl-bx .kl-bx-love.kl-bx-entered .kl-bx-love__tx::before { animation: kl-bx-gold-rule .72s var(--bx-out) both; }
+    .kl-bx .kl-bx-entered:not(.kl-bx-love, .kl-bx-pieces, .kl-bx-duo__grid) { animation: kl-bx-section-in .94s var(--bx-reveal-ease); }
+    .kl-bx .kl-bx-love.kl-bx-entered .kl-bx-love__img {
+        animation: kl-bx-story-photo 1.45s var(--bx-reveal-ease);
+    }
+    .kl-bx .kl-bx-love.kl-bx-entered .kl-bx-love__tx { animation: kl-bx-section-in 1.08s var(--bx-reveal-ease) .18s backwards; }
+    .kl-bx .kl-bx-love.kl-bx-entered .kl-bx-love__tx::before { animation: kl-bx-gold-rule 1s var(--bx-reveal-ease) .38s backwards; }
+    .kl-bx :is(.kl-bx-pieces, .kl-bx-duo__grid).kl-bx-entered > * {
+        animation: kl-bx-section-in .9s var(--bx-reveal-ease) var(--bx-order-delay, 0s) backwards;
+    }
+    .kl-bx :is(.kl-bx-pieces, .kl-bx-duo__grid).kl-bx-entered > :nth-child(2) { --bx-order-delay: .12s; }
+    .kl-bx .kl-bx-pieces.kl-bx-entered > :nth-child(3) { --bx-order-delay: .24s; }
+    .kl-bx .kl-bx-pieces.kl-bx-entered > :nth-child(4) { --bx-order-delay: .36s; }
+    .kl-bx .kl-bx-entered:focus-within, .kl-bx .kl-bx-duo__grid.kl-bx-entered > :focus-within { opacity: 1 !important; transform: none !important; }
 }
-@keyframes kl-bx-section-in { from { transform: translateY(14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-@keyframes kl-bx-gold-rule { from { transform: scaleX(.16); opacity: .45; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes kl-bx-section-in {
+    from { transform: translateY(22px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes kl-bx-story-photo {
+    from {
+        opacity: 0;
+        mask: linear-gradient(90deg, transparent 35%, #000 60%) left / 250% 100% no-repeat;
+    }
+    30% { opacity: 1; }
+    to {
+        opacity: 1;
+        mask: linear-gradient(90deg, transparent 35%, #000 60%) right / 250% 100% no-repeat;
+    }
+}
+@keyframes kl-bx-gold-rule { from { transform: scaleX(0); opacity: .3; } to { transform: scaleX(1); opacity: 1; } }
 
 /* Inside the box: an album page of four prints in different sizes */
 .kl-bx .kl-bx-inside { max-width: 1280px; margin: 0 auto; padding: 96px 64px 104px; }

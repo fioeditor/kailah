@@ -465,14 +465,14 @@
         var observer = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) { return; }
-                var section = entry.target;
-                section.classList.replace('kl-bx-reveal-pending', 'kl-bx-entered');
-                observer.unobserve(section);
+                var target = entry.target;
+                target.classList.replace('kl-bx-reveal-pending', 'kl-bx-entered');
+                observer.unobserve(target);
             });
         }, { rootMargin: '0px 0px -56px 0px' });
-        $$('.kl-box .kl-bx-title, .kl-box .kl-bx-band > section:not(.kl-bx-spread)').forEach(function (section) {
-            section.classList.add('kl-bx-reveal-pending');
-            observer.observe(section);
+        $$('.kl-box .kl-bx-title, .kl-box .kl-bx-band > section:not(.kl-bx-spread), .kl-box .kl-bx-pieces, .kl-box .kl-bx-duo__grid').forEach(function (target) {
+            target.classList.add('kl-bx-reveal-pending');
+            observer.observe(target);
         });
     }
 
