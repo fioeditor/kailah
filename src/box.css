@@ -32,8 +32,8 @@
 .kl-bx .kl-box *, .kl-bx .kl-box *::before, .kl-bx .kl-box *::after { box-sizing: border-box; }
 .kl-bx .kl-box [hidden] { display: none !important; }
 .kl-bx .kl-box img, .kl-bx .kl-box video { display: block; max-width: 100%; }
-.kl-bx .kl-box h1, .kl-bx .kl-box h2, .kl-bx .kl-box h3 { margin: 0; font-family: var(--bx-sans); font-weight: 600; letter-spacing: -.01em; text-transform: none; color: inherit; text-wrap: balance; }
-.kl-bx .kl-box p, .kl-bx .kl-box figure, .kl-bx .kl-box ul, .kl-bx .kl-box ol, .kl-bx .kl-box dl, .kl-bx .kl-box dd { margin: 0; }
+.kl-bx :where(.kl-box h1, .kl-box h2, .kl-box h3) { margin: 0; font-family: var(--bx-sans); font-weight: 600; letter-spacing: -.01em; text-transform: none; color: inherit; text-wrap: balance; }
+.kl-bx :where(.kl-box p, .kl-box figure, .kl-box ul, .kl-box ol, .kl-box dl, .kl-box dd) { margin: 0; }
 .kl-bx .kl-box a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .kl-bx .kl-box button { font-family: inherit; }
 .kl-bx .kl-box ::selection { background: var(--bx-gold); color: var(--bx-ink); }
@@ -61,6 +61,7 @@
 .kl-bx .kl-bx-spread::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 40px); width: 80px; background: linear-gradient(90deg, transparent, rgba(12, 5, 3, .38) 48%, rgba(255, 230, 200, .05) 52%, transparent); pointer-events: none; }
 .kl-bx .kl-bx-page { min-width: 0; padding: 0 64px; }
 .kl-bx .kl-bx-page--left { position: sticky; top: 90px; align-self: start; }
+.kl-bx .kl-bx-page--left > * { max-width: calc((100svh - 290px) * .8 + 16px); margin-inline: auto; }
 .kl-bx .kl-bx-stage { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #1d0f0a; }
 .kl-bx .kl-bx-stage video, .kl-bx .kl-bx-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .kl-bx .kl-bx-stage-cap { margin-top: 14px; font-size: 26px; text-align: center; }
@@ -252,6 +253,7 @@
     .kl-bx .kl-bx-spread { grid-template-columns: 1fr; padding: 0 0 56px; }
     .kl-bx .kl-bx-spread::before { display: none; }
     .kl-bx .kl-bx-page--left { position: static; padding: 18px 18px 0; }
+    .kl-bx .kl-bx-page--left > * { max-width: none; }
     .kl-bx .kl-bx-page--right { padding: 30px 20px 0; }
     .kl-bx .kl-bx-stage-cap { margin-top: 10px; font-size: 23px; }
     .kl-bx .kl-bx-thumbs { gap: 7px; margin-top: 14px; }
