@@ -217,13 +217,14 @@
 
 /* Love: one large photo across the page, the line beside it */
 /* Love: the tree photo fills the band, the line sits on it bottom-left */
-.kl-bx .kl-bx-love { position: relative; display: flex; align-items: flex-end; min-height: min(680px, 86svh); overflow: hidden; isolation: isolate; }
-.kl-bx .kl-bx-love__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 58%; }
-.kl-bx .kl-bx-love::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(28, 14, 9, .82) 0%, rgba(28, 14, 9, .55) 42%, rgba(28, 14, 9, .08) 75%), linear-gradient(0deg, rgba(28, 14, 9, .7) 0%, transparent 45%); }
-.kl-bx .kl-bx-love__tx { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 64px 88px; }
+/* The photo leaves its left half dark on purpose: the text sits there, the box stays clear on the right */
+.kl-bx .kl-bx-love { position: relative; display: flex; align-items: center; min-height: min(680px, 86svh); overflow: hidden; isolation: isolate; background: #1b110c; }
+.kl-bx .kl-bx-love__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: right center; }
+.kl-bx .kl-bx-love::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(27, 17, 12, .6) 0%, rgba(27, 17, 12, .25) 40%, transparent 58%); }
+.kl-bx .kl-bx-love__tx { width: 100%; max-width: 1280px; margin: 0 auto; padding: 64px; }
 .kl-bx .kl-bx-love__kick { margin-bottom: 16px !important; font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--bx-gold-hi); }
-.kl-bx .kl-bx-love__tx h2 { max-width: 15em; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.06; letter-spacing: -.02em; color: #fffcf8; }
-.kl-bx .kl-bx-love__tx p:not(.kl-bx-love__kick) { max-width: 34em; margin-top: 20px; font-size: 18.5px; color: rgba(255, 252, 248, .82); }
+.kl-bx .kl-bx-love__tx h2 { max-width: 11.5em; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.06; letter-spacing: -.02em; color: #fffcf8; }
+.kl-bx .kl-bx-love__tx p:not(.kl-bx-love__kick) { max-width: 30em; margin-top: 20px; font-size: 18.5px; color: rgba(255, 252, 248, .82); }
 .kl-bx .kl-bx-love.is-pre .kl-bx-love__img { transform: scale(1.08); }
 .kl-bx .kl-bx-love.is-pre .kl-bx-love__tx { opacity: 0; transform: translateY(22px); }
 .kl-bx .kl-bx-love.is-in .kl-bx-love__img { transition: transform 1.8s var(--bx-out); }
@@ -321,7 +322,9 @@
 @media (max-width: 1024px) {
     .kl-bx .kl-bx-page { padding: 0 36px; }
     .kl-bx .kl-bx-inside, .kl-bx .kl-bx-duo, .kl-bx .kl-bx-proof { padding-left: 36px; padding-right: 36px; }
-    .kl-bx .kl-bx-love__tx { padding: 0 36px 72px; }
+    .kl-bx .kl-bx-love__tx { padding: 56px 36px; }
+    .kl-bx .kl-bx-love__tx h2 { max-width: 10.5em; }
+    .kl-bx .kl-bx-love__tx p:not(.kl-bx-love__kick) { max-width: 24em; }
     .kl-bx .kl-bx-items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .kl-bx .kl-bx-revs { grid-template-columns: 1fr; max-width: 620px; }
 }
@@ -335,9 +338,12 @@
     .kl-bx .kl-bx-stage { aspect-ratio: 4 / 5; }
     .kl-bx .kl-bx-page--right { padding: 30px 20px 0; }
     .kl-bx .kl-bx-thumbs { gap: 7px; margin-top: 12px; padding: 0 14px; }
-    .kl-bx .kl-bx-love { min-height: 560px; }
-    .kl-bx .kl-bx-love::after { background: linear-gradient(0deg, rgba(28, 14, 9, .9) 0%, rgba(28, 14, 9, .6) 45%, rgba(28, 14, 9, .1) 100%); }
-    .kl-bx .kl-bx-love__tx { padding: 0 20px 52px; }
+    /* Phone: the photo (cropped to the box and the tree) on top, fading into the text below */
+    .kl-bx .kl-bx-love { display: block; min-height: 0; }
+    .kl-bx .kl-bx-love__img { position: relative; inset: auto; height: auto; aspect-ratio: 4 / 3; object-position: 80% center; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
+    .kl-bx .kl-bx-love::after { display: none; }
+    .kl-bx .kl-bx-love__tx { margin-top: -28px; padding: 0 20px 60px; }
+    .kl-bx .kl-bx-love__tx h2 { max-width: none; }
     .kl-bx .kl-bx-love__tx p:not(.kl-bx-love__kick) { font-size: 17px; }
     .kl-bx .kl-bx-inside, .kl-bx .kl-bx-duo, .kl-bx .kl-bx-proof { padding: 64px 20px 80px; }
     .kl-bx .kl-bx-score { width: 100%; }
