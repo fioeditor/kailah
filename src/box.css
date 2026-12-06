@@ -338,6 +338,7 @@
     .kl-bx .kl-bx-sticky { display: flex; }
 }
 @media (max-width: 480px) {
+    .kl-bx [data-slot="after_header"]::before { padding: 13px 10px; font-size: 12px; letter-spacing: .1em; }
     .kl-bx .kl-bx-opts { gap: 16px; }
     .kl-bx .kl-bx-opt__nm { font-size: 20px; }
     .kl-bx .kl-bx-grid-l { grid-template-columns: repeat(7, minmax(0, 1fr)); }
