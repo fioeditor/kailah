@@ -458,14 +458,22 @@
         $$('.kl-box .kl-bx-print').forEach(function (p) {
             p.insertAdjacentHTML('beforeend', '<i class="kl-bx-corner kl-bx-corner--tl"></i><i class="kl-bx-corner kl-bx-corner--tr"></i><i class="kl-bx-corner kl-bx-corner--br"></i><i class="kl-bx-corner kl-bx-corner--bl"></i>');
         });
+    }
+
+    function wireSectionEntrances() {
         if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-        var story = $('.kl-bx-love');
-        var io = new IntersectionObserver(function (entries) {
-            if (entries[0].intersectionRatio < .5) { return; }
-            story.classList.add('is-in');
-            io.disconnect();
-        }, { threshold: .5 });
-        io.observe($('.kl-bx-love__kick', story));
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.intersectionRatio < .25) { return; }
+                var heading = entry.target;
+                var section = heading.closest('.kl-bx-love__tx, section:not(.kl-bx-spread)') || heading;
+                section.classList.add('kl-bx-entered');
+                observer.unobserve(heading);
+            });
+        }, { threshold: .25 });
+        $$('.kl-box .kl-bx-title, .kl-box .kl-bx-band > section:not(.kl-bx-spread) h2').forEach(function (heading) {
+            observer.observe(heading);
+        });
     }
 
     function addStyles() {
@@ -499,6 +507,7 @@
             b.addEventListener('click', function () { $('#kl-bx-compra').scrollIntoView({ behavior: smooth(), block: 'start' }); });
         });
         mountPrints();
+        wireSectionEntrances();
         wireGallery();
         wireSticky();
         update();
