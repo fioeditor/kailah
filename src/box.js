@@ -193,10 +193,12 @@
         var box = $('.kl-bx-letters');
         box.classList.add('is-open');
         box.setAttribute('aria-hidden', 'false');
+        $('.js-bx-extras-step').hidden = false;
         var thumb = $('.js-bx-thumb-colar');
         thumb.setAttribute('data-img', ASSETS + '/box/' + KITS[key].photo);
         thumb.setAttribute('data-alt', KITS[key].name + ' no colo');
         $('img', thumb).src = ASSETS + '/box/' + KITS[key].photo;
+        if (thumb.getAttribute('aria-current') === 'true') { thumb.click(); }
         if (scroll) { $('#kl-bx-compra').scrollIntoView({ behavior: smooth(), block: 'start' }); }
         update();
     }
@@ -347,26 +349,45 @@
 
     function wireGallery() {
         var video = $('.js-bx-video'), photo = $('.js-bx-photo'), sound = $('.js-bx-sound');
-        $$('.kl-bx-thumb').forEach(function (t) {
-            t.addEventListener('click', function () {
-                $$('.kl-bx-thumb').forEach(function (x) { x.setAttribute('aria-current', 'false'); });
-                t.setAttribute('aria-current', 'true');
-                if (t.getAttribute('data-video')) {
-                    photo.hidden = true;
-                    video.hidden = false;
-                    sound.hidden = false;
-                    var p = video.play();
-                    if (p && p.catch) { p.catch(function () {}); }
-                } else {
-                    video.pause();
-                    video.hidden = true;
-                    sound.hidden = true;
-                    photo.src = t.getAttribute('data-img');
-                    photo.alt = t.getAttribute('data-alt') || '';
-                    photo.hidden = false;
-                }
-            });
+        var stage = $('.kl-bx-stage');
+        var strip = $('.kl-bx-thumbs');
+        var thumbs = $$('.kl-bx-thumb', strip);
+        var current = 0;
+        function show(index) {
+            current = (index + thumbs.length) % thumbs.length;
+            var thumb = thumbs[current];
+            thumbs.forEach(function (t) { t.setAttribute('aria-current', String(t === thumb)); });
+            var isVideo = thumb.hasAttribute('data-video');
+            video.hidden = sound.hidden = !isVideo;
+            photo.hidden = isVideo;
+            if (isVideo) {
+                var play = video.play();
+                if (play && play.catch) { play.catch(function () {}); }
+            } else {
+                video.pause();
+                photo.src = thumb.getAttribute('data-img');
+                photo.alt = thumb.getAttribute('data-alt');
+            }
+            var offset = thumb.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+            strip.scrollBy({ left: offset - (strip.clientWidth - thumb.offsetWidth) / 2, behavior: smooth() });
+        }
+        thumbs.forEach(function (thumb, index) {
+            thumb.addEventListener('click', function () { show(index); });
         });
+        $('.kl-bx-nav--prev').addEventListener('click', function () { show(current - 1); });
+        $('.kl-bx-nav--next').addEventListener('click', function () { show(current + 1); });
+        var start = null;
+        stage.addEventListener('touchstart', function (event) {
+            start = event.touches.length === 1 && !event.target.closest('button') ? event.touches[0] : null;
+        }, { passive: true });
+        stage.addEventListener('touchcancel', function () { start = null; });
+        stage.addEventListener('touchend', function (event) {
+            if (!start) { return; }
+            var dx = event.changedTouches[0].clientX - start.clientX;
+            var dy = event.changedTouches[0].clientY - start.clientY;
+            start = null;
+            if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { show(current + (dx < 0 ? 1 : -1)); }
+        }, { passive: true });
         sound.addEventListener('click', function () {
             video.muted = !video.muted;
             sound.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
