@@ -185,8 +185,8 @@
 .kl-bx .kl-bx-end { position: relative; overflow: hidden; color: var(--bx-cream); text-align: center; }
 .kl-bx .kl-bx-end img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(6px) brightness(.55); transform: scale(1.06); }
 .kl-bx .kl-bx-end .kl-bx-wrap { position: relative; z-index: 1; padding: 100px 20px; }
-.kl-bx .kl-bx-logo { padding-left: .22em; font-family: var(--bx-serif); font-size: clamp(46px, 8vw, 84px); letter-spacing: .22em; }
-.kl-bx .kl-bx-semi { margin-top: 6px !important; padding-left: .5em; font-size: 14px; letter-spacing: .5em; text-transform: uppercase; }
+.kl-bx .kl-bx-logo { padding-left: .22em; font-family: var(--bx-serif); font-size: clamp(46px, 8vw, 84px); line-height: 1.1; letter-spacing: .22em; }
+.kl-bx .kl-bx-semi { margin-top: 10px !important; line-height: 1.4; padding-left: .5em; font-size: 14px; letter-spacing: .5em; text-transform: uppercase; }
 .kl-bx .kl-bx-end h2 { max-width: 640px; margin: 34px auto 10px; font-size: clamp(26px, 3.4vw, 34px); color: var(--bx-cream); }
 .kl-bx .kl-bx-end__prices { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 22px 0 28px; }
 .kl-bx .kl-bx-end__prices span { padding: 9px 18px; border: 1px solid rgba(246, 239, 232, .35); border-radius: 999px; font-size: 16px; }
