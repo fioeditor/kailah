@@ -350,11 +350,11 @@
     .kl-bx .kl-bx-stage { aspect-ratio: 4 / 5; }
     .kl-bx .kl-bx-page--right { padding: 30px 20px 0; }
     .kl-bx .kl-bx-thumbs { gap: 7px; margin-top: 12px; padding: 0 14px; }
-    /* Phone: the photo (cropped to the box and the tree) on top, fading into the text below */
-    .kl-bx .kl-bx-love { display: block; min-height: 0; }
-    .kl-bx .kl-bx-love__img { position: relative; inset: auto; height: auto; aspect-ratio: 1; object-position: center; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
-    .kl-bx .kl-bx-love::after { display: none; }
-    .kl-bx .kl-bx-love__tx { margin-top: -28px; padding: 0 20px 60px; }
+    /* Phone: the square photo (bg-love-m) stays behind; the text sits over its lower part */
+    .kl-bx .kl-bx-love { align-items: flex-end; min-height: 0; }
+    .kl-bx .kl-bx-love__img { inset: 0 0 auto; height: auto; aspect-ratio: 1; object-position: center top; }
+    .kl-bx .kl-bx-love::after { background: linear-gradient(0deg, #1b110c 0%, #1b110c 34%, rgba(27, 17, 12, .78) 52%, rgba(27, 17, 12, .1) 72%, transparent 80%); }
+    .kl-bx .kl-bx-love__tx { padding: 56vw 20px 52px; }
     .kl-bx .kl-bx-love__tx h2 { max-width: none; }
     .kl-bx .kl-bx-love__tx p:not(.kl-bx-love__kick) { font-size: 17px; }
     .kl-bx .kl-bx-inside, .kl-bx .kl-bx-duo, .kl-bx .kl-bx-proof { padding: 64px 20px 80px; }
