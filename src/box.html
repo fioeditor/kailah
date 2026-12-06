@@ -7,8 +7,11 @@
         <div class="kl-bx-stage">
           <video class="js-bx-video" src="__ASSETS__/box/teaser.mp4" poster="__ASSETS__/box/box-fechado.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo do Box de Natal Kailah"></video>
           <img class="js-bx-photo" src="__ASSETS__/box/box-aberto.jpg" alt="" hidden>
-          <button type="button" class="kl-bx-nav kl-bx-nav--prev" aria-label="Mídia anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-          <button type="button" class="kl-bx-nav kl-bx-nav--next" aria-label="Próxima mídia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          <div class="kl-bx-pager" role="group" aria-label="Navegação da galeria">
+            <button type="button" class="kl-bx-nav kl-bx-nav--prev" aria-label="Mídia anterior"><svg width="21" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10H4m6-6-6 6 6 6"/></svg></button>
+            <span class="kl-bx-count" aria-live="polite" aria-atomic="true"></span>
+            <button type="button" class="kl-bx-nav kl-bx-nav--next" aria-label="Próxima mídia"><svg width="21" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16m-6-6 6 6-6 6"/></svg></button>
+          </div>
           <button type="button" class="kl-bx-sound js-bx-sound" aria-pressed="false">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="js-bx-wave" d="M16 9a4 4 0 0 1 0 6" opacity=".25"/></svg>
             <span class="js-bx-sound-tx">Ativar som</span>
@@ -28,6 +31,7 @@
       <button type="button" class="kl-bx-thumb" data-img="__ASSETS__/box/arvore.jpg" data-alt="Box de Natal fechado na frente da árvore" aria-label="Box na árvore"><img src="__ASSETS__/box/arvore.jpg" alt="" loading="lazy"></button>
       <button type="button" class="kl-bx-thumb js-bx-thumb-colar" data-img="__ASSETS__/box/zara.jpg" data-alt="Colar Zara no colo" aria-label="Colar no corpo"><img src="__ASSETS__/box/zara.jpg" alt="" loading="lazy"></button>
     </div>
+    <div class="kl-bx-scroll"><input type="range" min="0" max="100" value="0" aria-label="Rolar miniaturas da galeria"></div>
   </div>
 
   <div class="kl-bx-page kl-bx-page--right" id="kl-bx-compra">

@@ -353,8 +353,28 @@
         var strip = $('.kl-bx-thumbs');
         var thumbs = $$('.kl-bx-thumb', strip);
         var current = 0;
+        var count = $('.kl-bx-count');
+        var rail = $('.kl-bx-scroll');
+        var slider = $('input', rail);
+        function updateCount() {
+            count.textContent = String(current + 1).padStart(2, '0') + ' / ' + thumbs.length;
+        }
+        function syncScroll() {
+            var limit = strip.scrollWidth - strip.clientWidth;
+            rail.hidden = limit <= 0;
+            slider.value = limit > 0 ? Math.round(100 * strip.scrollLeft / limit) : 0;
+            slider.style.setProperty('--bx-scroll-size', (100 * strip.clientWidth / strip.scrollWidth) + '%');
+        }
+        slider.addEventListener('input', function () {
+            strip.scrollLeft = (strip.scrollWidth - strip.clientWidth) * slider.value / 100;
+        });
+        strip.addEventListener('scroll', syncScroll, { passive: true });
+        window.addEventListener('resize', syncScroll);
+        syncScroll();
+        updateCount();
         function show(index) {
             current = (index + thumbs.length) % thumbs.length;
+            updateCount();
             var thumb = thumbs[current];
             thumbs.forEach(function (t) { t.setAttribute('aria-current', String(t === thumb)); });
             var isVideo = thumb.hasAttribute('data-video');
