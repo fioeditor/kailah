@@ -123,7 +123,8 @@
         var kit = state.colar && state.kits[state.colar];
         var parcels = kit ? kit.parcels : 0;
         var low = lowestKit();
-        $('.js-bx-total-pr').textContent = kit ? brl(t) : (low ? 'a partir de ' + brl(low) : '');
+        // The "from" label sits on its own small line so the price stays on one line on phones.
+        $('.js-bx-total-pr').innerHTML = kit ? brl(t) : (low ? '<small>a partir de</small>' + brl(low) : '');
         $('.js-bx-parc').textContent = kit && parcels > 1 ? 'ou ' + parcels + 'x de ' + brl(t / parcels) + ' sem juros' : '';
         $('.js-bx-sticky-pr').textContent = kit ? brl(t) : (low ? 'a partir de ' + brl(low) : '');
 
