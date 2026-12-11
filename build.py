@@ -56,6 +56,7 @@ def main():
     liv_css = minify_css((ROOT / "src" / "liv.css").read_text(encoding="utf-8"))
     liv_html = (ROOT / "src" / "liv.html").read_text(encoding="utf-8")
     liv = ((ROOT / "src" / "liv.js").read_text(encoding="utf-8")
+           .replace("'__ASSETS__'", json.dumps(assets))
            .replace("= __CSS__", "= " + json.dumps(liv_css, ensure_ascii=False))
            .replace("= __HTML__", "= " + json.dumps(liv_html, ensure_ascii=False)))
     if "= __CSS__" in liv or "= __HTML__" in liv:

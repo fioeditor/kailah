@@ -4,6 +4,7 @@
     var CSS = __CSS__;
     var HTML = __HTML__;
 
+    var ASSETS = '__ASSETS__';
     var PID = 346640751;
     var PAGE_TAG = 'liv-conversao-v1';
     var FREE_SHIPPING = 250;
@@ -11,7 +12,6 @@
     var CDN = 'https://acdn-us.mitiendanube.com/stores/002/193/416/products/';
     function img(name, size) { return CDN + name + '-' + (size || '1024-1024') + '.webp'; }
 
-    var GALLERY = ['img_4326-42344bbf8562d0124617829466109185', 'img_2620-3a84424f668e5943a817804256353308', '10-2865c6100ffa7049eb17799797224936', 'img_2621-5c38d0df80a47476c717804256356451', '1-ad124107c68aea318c17798834151270', 'img_4331-9ba7ca1b8e9efc7fa017829466111795', '5-1d48fe9c6240361b5c17798834187212', 'img_4330-2438b1307e42f15dc717829466109473', 'img_2619-83ea00376c5f6f940217804256354038'];
     // Extras offered in the gift area. Price, stock and the variant come from each product page.
     var EXTRAS = [
         { key: 'liv2', productId: PID, name: 'Outro Liv, outra inicial', desc: 'Para sua mãe, irmã ou amiga.', photo: 'img_2621-5c38d0df80a47476c717804256356451', letter: true },
@@ -24,13 +24,32 @@
         { qty: 3, name: 'bandeja porta-joias', short: 'Bandeja', photo: 'img_5614-91843b8244225edc6f17954687006797-640-0-46ce9356b7993a404017955571273260-1024-1024.webp', match: 'BANDEJA PORTA JOIAS' },
         { qty: 5, name: 'estojo porta-joias', short: 'Estojo', photo: 'estojo-marrom-bba496cc814014977e17951096540026-640-0-f15f8a7883993a9b6417955571830338-1024-1024.webp', match: 'ESTOJO PORTA JOIAS' }
     ];
-    var REEL = [['1-ad124107c68aea318c17798834151270', 'Ouro 18k', 'O brilho quente de joia.'], ['5-1d48fe9c6240361b5c17798834187212', 'Soldada à mão', 'A letra cai sempre de lado.'], ['img_2620-3a84424f668e5943a817804256353308', 'A sua inicial', 'Discreta. E impossível de não notar.']];
-    var WAYS = [['img_2621-5c38d0df80a47476c717804256356451', 'Manhã', 'Na reunião', 'Com camisa de seda ou blazer, o Liv é o acabamento que faz o look parecer pensado, sem parecer esforço.'], ['10-2865c6100ffa7049eb17799797224936', 'Noite', 'No jantar', 'Com decote ou tomara que caia, a inicial de lado aparece no ponto exato da clavícula.'], ['img_2619-83ea00376c5f6f940217804256354038', 'Presente', 'Para quem você admira', 'Com a inicial dela. Um presente para usar todos os dias, não para guardar na gaveta.']];
+    // Photos of the page sections (the purchase gallery comes from the product itself). One place to
+    // swap them: files committed to assets/liv/ are referenced as ASSETS + '/liv/<file>'.
+    var PHOTOS = {
+        reel1: ASSETS + '/liv/reel-ouro.webp',
+        reel2: ASSETS + '/liv/reel-solda.webp',
+        reel3: ASSETS + '/liv/reel-inicial.webp',
+        why: ASSETS + '/liv/detalhes.webp',
+        way1: ASSETS + '/liv/ocasiao-reuniao.webp',
+        way2: ASSETS + '/liv/ocasiao-jantar.webp',
+        way3: ASSETS + '/liv/ocasiao-presente.webp',
+        vsLiv: ASSETS + '/liv/card-liv.webp',
+        vsZara: img('7-b0da79ba864cc9eeb717829510295172', '640-0'),
+        author: ASSETS + '/jessica-1080.jpg',
+        fin: ASSETS + '/liv/final.webp'
+    };
+    function photo(key) {
+        if (!PHOTOS[key]) { throw new Error('Liv: photo "' + key + '" missing in PHOTOS'); }
+        return PHOTOS[key];
+    }
+    var REEL = [['reel1', 'Ouro 18k', 'O brilho quente de joia.'], ['reel2', 'Soldada à mão', 'A letra cai sempre de lado.'], ['reel3', 'A sua inicial', 'Discreta. E impossível de não notar.']];
+    var WAYS = [['way1', 'Manhã', 'Na reunião', 'Com camisa de seda ou blazer, o Liv é o acabamento que faz o look parecer pensado, sem parecer esforço.'], ['way2', 'Noite', 'No jantar', 'Com decote ou tomara que caia, a inicial de lado aparece no ponto exato da clavícula.'], ['way3', 'Presente', 'Para quem você admira', 'Com a inicial dela. Um presente para usar todos os dias, não para guardar na gaveta.']];
     // Reviews of the Colar Liv from the reviews app, confirmed by the owner (2026-12-11).
     var REVIEWS = [['Perfeito, vale cada centavo.', 'Anita B.', 1], ['O colar que eu comprei é lindo, veio antes do prazo e fiquei impressionada com o acabamento e qualidade. Virei cliente.', 'Déia A.', 0], ['O colar é lindo e super delicado.', 'Ana Carolina M.', 1], ['Gostei da qualidade e da delicadeza do produto!', 'Roselia B.', 1], ['Tenho 3 colares e amo!', 'Aline B.', 0], ['Perfeito!!! Muito lindo e envio rápido!!!', 'Cassia', 1]];
 
     var root = document.documentElement;
-    var state = { variants: [], price: 0, pixRate: 0, installments: 1, letter: null, letter2: null, sel: {}, extras: {}, busy: false };
+    var state = { gallery: [], letterOut: false, variants: [], price: 0, pixRate: 0, installments: 1, letter: null, letter2: null, sel: {}, extras: {}, busy: false };
 
     function reveal() { root.classList.remove('kl-loading'); }
     function $(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -113,15 +132,27 @@
 
     /* ---------- gallery ---------- */
 
+    // The gallery is the product's own Nuvemshop gallery, read from the theme slider (hidden), so
+    // photos added or reordered in the admin show up here. Entries are CDN bases without the size.
+    function imageBase(url) {
+        var m = String(url || '').match(/((?:https?:)?\/\/[^\s,]+?)-\d+-\d+\.(?:webp|jpe?g|png)/i);
+        return m ? (m[1].indexOf('//') === 0 ? 'https:' + m[1] : m[1]) : null;
+    }
+    function readGallery() {
+        var seen = {};
+        state.gallery = $$('#single-product .js-swiper-product .swiper-slide:not(.swiper-slide-duplicate) img').map(function (i) {
+            return imageBase(i.getAttribute('data-srcset') || i.getAttribute('srcset') || i.getAttribute('data-src') || i.getAttribute('src'));
+        }).filter(function (b) { if (!b || seen[b]) { return false; } seen[b] = true; return true; });
+        if (!state.gallery.length) { throw new Error('Liv: product gallery not found in the theme'); }
+    }
     function renderGallery(first) {
-        var list = first ? [first].concat(GALLERY.filter(function (g) { return g !== first; })) : GALLERY;
+        var list = first ? [first].concat(state.gallery.filter(function (g) { return g !== first; })) : state.gallery;
         var stage = $('.js-lv-stage');
         stage.innerHTML = list.map(function (g, i) {
-            var src = /^https?:|^\/\//.test(g) ? g : img(g);
-            return '<img src="' + src + '" alt="Colar Liv, foto ' + (i + 1) + '" width="1024" height="1024" ' + (i ? 'loading="lazy"' : 'fetchpriority="high"') + ' decoding="async">';
+            return '<img src="' + g + '-1024-1024.webp" alt="Colar Liv, foto ' + (i + 1) + '" width="1024" height="1024" ' + (i ? 'loading="lazy"' : 'fetchpriority="high"') + ' decoding="async">';
         }).join('');
         $('.js-lv-thumbs').innerHTML = list.map(function (g, i) {
-            var src = /^https?:|^\/\//.test(g) ? g.replace('-1024-1024', '-100-0') : img(g, '100-0');
+            var src = g + '-100-0.webp';
             return '<button type="button" data-i="' + i + '" aria-label="Ver foto ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '><img src="' + src + '" alt="" loading="lazy" width="62" height="62"></button>';
         }).join('');
         stage.scrollLeft = 0;
@@ -156,22 +187,35 @@
     function renderLetters() {
         $('.js-lv-letters').innerHTML = state.variants.map(function (v) {
             var L = v.option0, out = !v.available, low = !out && v.stock != null && v.stock <= 5;
-            return '<button type="button" data-l="' + esc(L) + '" aria-pressed="' + (L === state.letter) + '"' + (out ? ' disabled aria-label="' + esc(L) + ', esgotada"' : '') + (low ? ' class="kl-lv-low"' : '') + '>' + esc(L) + '</button>';
+            return '<button type="button" data-l="' + esc(L) + '" aria-pressed="' + (L === state.letter) + '"' + (out ? ' class="kl-lv-out" aria-label="' + esc(L) + ', esgotada: entrar na lista de espera"' : low ? ' class="kl-lv-low"' : '') + '>' + esc(L) + '</button>';
         }).join('');
+    }
+    // Mirrors the letter on the theme's hidden select: the waitlist app (Cheguei) listens to the
+    // theme's variant change and shows its "Lista de espera" button for sold-out letters.
+    function syncThemeLetter(L) {
+        var sel = document.querySelector('#single-product select.js-variation-option');
+        if (!sel) { if (window.console) { console.error('[kailah-liv] theme variant select not found'); } return; }
+        sel.value = L;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
     }
     function pickLetter(L) {
         var v = variantFor(L);
-        if (!v || !v.available) { return; }
+        if (!v) { return; }
         state.letter = L;
+        state.letterOut = !v.available;
         renderLetters();
         $('.js-lv-pick').open = false;
-        var note = v.stock != null && v.stock <= 5
+        syncThemeLetter(L);
+        var note = state.letterOut
+            ? 'A letra ' + L + ' está esgotada. Entre na lista de espera e avisamos quando ela voltar.'
+            : v.stock != null && v.stock <= 5
             ? 'Letra ' + L + ': ' + (v.stock === 1 ? 'resta 1 peça' : 'restam ' + v.stock + ' peças') + ' em estoque.'
             : 'Letra ' + L + ' escolhida. Pronta para envio.';
         setText($('.js-lv-lnote'), note);
         setText($('.js-lv-msg'), '');
-        if (v.image_url) { renderGallery((v.image_url.indexOf('//') === 0 ? 'https:' : '') + v.image_url); }
-        track('kl_liv_letter', { letter: L });
+        var letterImg = imageBase(v.image_url);
+        if (letterImg) { renderGallery(letterImg); }
+        track('kl_liv_letter', { letter: L, available: !state.letterOut });
         update();
     }
 
@@ -248,13 +292,14 @@
 
         var need2 = state.sel.liv2 && !state.letter2;
         var label = !state.letter ? 'Escolher minha inicial'
+            : state.letterOut ? 'Entrar na lista de espera · letra ' + state.letter
             : need2 ? 'Escolha a inicial do segundo Liv'
             : s.n > 1 ? 'Comprar ' + pieces(s.n) + ' · ' + brl(s.t)
             : 'Comprar meu Liv · letra ' + state.letter;
         if (!state.busy) { setText($('.js-lv-buy'), label); }
         setText($('.js-lv-kprice'), brl(s.t));
         setText($('.js-lv-ksub'), n > 1 ? n + 'x de ' + brl(s.t / n) + ' sem juros' : '');
-        setText($('.js-lv-kbtn'), state.letter && !need2 ? 'Comprar agora' : 'Escolher minha inicial');
+        setText($('.js-lv-kbtn'), !state.letter ? 'Escolher minha inicial' : state.letterOut ? 'Lista de espera' : need2 ? 'Escolher minha inicial' : 'Comprar agora');
         setText($('.js-lv-vs-livpr'), brl(state.price) + (n > 1 ? ' · ' + n + 'x de ' + brl(state.price / n) : ''));
         setText($('.js-lv-faq-pay'), 'Cartão em até ' + n + 'x sem juros' + (state.pixRate ? ', ou Pix com ' + Math.round(state.pixRate * 100) + '% de desconto (não acumulável com outras promoções).' : '.'));
     }
@@ -296,6 +341,21 @@
     }
     function setMsg(html) { $('.js-lv-msg').innerHTML = html; }
 
+    // Opens the Cheguei form through the app's own button (rendered in the hidden theme form after
+    // the variant change). The app may take a moment to react, so it is polled briefly.
+    function waitlist(source) {
+        track('kl_liv_waitlist_click', { letter: state.letter, source: source || 'hero' });
+        setMsg('');
+        var tries = 0;
+        (function find() {
+            var b = $$('#single-product [id^="nube-sdk-slot"] button').filter(function (x) { return /lista de espera/i.test(x.textContent); })[0];
+            if (b) { b.click(); return; }
+            if (++tries < 15) { setTimeout(find, 200); return; }
+            if (window.console) { console.error('[kailah-liv] waitlist button (Cheguei) not found'); }
+            setMsg('Não deu para abrir a lista de espera. <a href="https://wa.me/5515936182043" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a> e reservamos a sua letra.');
+        })();
+    }
+
     function buy(source) {
         if (state.busy) { return; }
         if (!state.letter) {
@@ -306,6 +366,7 @@
             if (first) { first.focus({ preventScroll: true }); }
             return;
         }
+        if (state.letterOut) { waitlist(source); return; }
         if (state.sel.liv2 && !state.letter2) {
             var xs = $('.js-lv-xs');
             xs.open = true;
@@ -390,10 +451,10 @@
 
     function renderSections() {
         $('.js-lv-reel').innerHTML = REEL.map(function (r) {
-            return '<figure><div class="kl-lv-ph"><img src="' + img(r[0]) + '" alt="' + esc(r[1]) + '" loading="lazy" width="1024" height="1024"></div><figcaption>' + esc(r[1]) + '<span>' + esc(r[2]) + '</span></figcaption></figure>';
+            return '<figure><div class="kl-lv-ph"><img src="' + photo(r[0]) + '" alt="' + esc(r[1]) + '" loading="lazy" width="1024" height="1024"></div><figcaption>' + esc(r[1]) + '<span>' + esc(r[2]) + '</span></figcaption></figure>';
         }).join('');
         $('.js-lv-ways').innerHTML = WAYS.map(function (w) {
-            return '<div><img src="' + img(w[0]) + '" alt="' + esc(w[2]) + '" loading="lazy" width="1024" height="1280"><h3>' + esc(w[2]) + '</h3><p><em>' + esc(w[1]) + '.</em> ' + esc(w[3]) + '</p></div>';
+            return '<div><img src="' + photo(w[0]) + '" alt="' + esc(w[2]) + '" loading="lazy" width="1024" height="1280"><h3>' + esc(w[2]) + '</h3><p><em>' + esc(w[1]) + '.</em> ' + esc(w[3]) + '</p></div>';
         }).join('');
         $('.js-lv-quotes').innerHTML = REVIEWS.map(function (r) {
             return '<blockquote><q>' + esc(r[0]) + '</q><cite><b>' + esc(r[1]) + '</b>' + (r[2] ? '<span class="kl-lv-ver">Compra verificada</span>' : '') + '</cite></blockquote>';
@@ -474,9 +535,10 @@
         var sp = document.getElementById('single-product');
         if (!sp || !window.LS || !window.jQueryNuvem) { throw new Error('Liv: theme product block or LS missing'); }
         readOwnVariants();
+        readGallery();
         addStyles();
         var wrap = document.createElement('div');
-        wrap.innerHTML = HTML;
+        wrap.innerHTML = HTML.replace(/__PHOTO_(\w+)__/g, function (m, key) { return photo(key); });
         sp.parentNode.insertBefore(wrap.firstElementChild, sp);
         root.classList.add('kl-lv');
         renderSections();
