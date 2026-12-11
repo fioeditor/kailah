@@ -53,6 +53,16 @@ def main():
     (dist / "kailah-box.js").write_text(box, encoding="utf-8", newline="\n")
     print("dist/kailah-box.js", len(box.encode("utf-8")), "bytes")
 
+    liv_css = minify_css((ROOT / "src" / "liv.css").read_text(encoding="utf-8"))
+    liv_html = (ROOT / "src" / "liv.html").read_text(encoding="utf-8")
+    liv = ((ROOT / "src" / "liv.js").read_text(encoding="utf-8")
+           .replace("= __CSS__", "= " + json.dumps(liv_css, ensure_ascii=False))
+           .replace("= __HTML__", "= " + json.dumps(liv_html, ensure_ascii=False)))
+    if "= __CSS__" in liv or "= __HTML__" in liv:
+        sys.exit("placeholder left in liv output")
+    (dist / "kailah-liv.js").write_text(liv, encoding="utf-8", newline="\n")
+    print("dist/kailah-liv.js", len(liv.encode("utf-8")), "bytes")
+
 
 if __name__ == "__main__":
     main()
