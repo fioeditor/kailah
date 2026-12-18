@@ -206,6 +206,7 @@
 .kl-bx .kl-bx-items b { font-weight: 600; color: var(--bx-fg); }
 .kl-bx .kl-bx-ship { margin-top: 16px; padding: 11px 14px 13px; border: 1px solid #e6d3bd; border-radius: 8px; background: var(--bx-paper); font-size: 14.5px; color: var(--bx-fg2); }
 .kl-bx .kl-bx-ship b { color: var(--bx-fg); }
+.kl-bx .kl-bx-make { margin: 10px 0 0; padding-top: 9px; border-top: 1px dashed #e6d3bd; font-size: 13.5px; line-height: 1.45; }
 .kl-bx .kl-bx-bar { height: 4px; margin-top: 8px; border-radius: 999px; background: #e8d9cc; overflow: hidden; }
 .kl-bx .kl-bx-bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--bx-cta-bg); transition: width .45s var(--bx-out); }
 
