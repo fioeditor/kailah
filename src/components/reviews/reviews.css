@@ -1,0 +1,10 @@
+.kl-on .kl-reviews-app { background: #fff; padding: 48px 20px 0; }
+.kl-on .kl-reviews-app > * { max-width: 1080px; margin: 0 auto; }
+.kl-on .kl-reviews-app--capped { max-height: 820px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+.kl-on .kl-reviews-more { background: #fff; text-align: center; padding: 8px 20px 56px; }
+.kl-on .kl-link-btn { border: 1px solid var(--kl-brown); background: transparent; color: var(--kl-brown); font-weight: 600; font-size: 14px; letter-spacing: .04em; padding: 13px 26px; border-radius: 999px; cursor: pointer; transition: background-color .25s var(--kl-ease), color .25s var(--kl-ease); }
+.kl-on .kl-link-btn:hover { background: var(--kl-brown); color: #fff; }
+@media (min-width: 768px) {
+    .kl-on .kl-reviews-app { padding-top: 80px; }
+    .kl-on .kl-reviews-app--capped { max-height: 720px; }
+}

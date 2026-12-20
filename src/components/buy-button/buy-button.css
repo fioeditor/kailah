@@ -1,0 +1,31 @@
+/* Velvet buy button: SVG noise in overlay, brown gradient with a sand highlight, no continuous animation. */
+.kl-on #single-product .js-addtocart.btn-primary {
+    min-height: 54px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--kl-cream);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    background-color: var(--kl-brown);
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.22'/%3E%3C/svg%3E"),
+        radial-gradient(90% 140% at 14% 0%, rgba(214, 170, 120, .24) 0%, rgba(184, 146, 90, .08) 40%, transparent 65%),
+        linear-gradient(165deg, #6e3324 0%, #5a2a1e 50%, #3a1912 100%);
+    background-size: 180px 180px, 220% 220%, 100% 100%;
+    background-position: 0 0, 0 0, 0 0;
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-blend-mode: overlay, normal, normal;
+    box-shadow: inset 0 1px 0 rgba(227, 201, 168, .4), inset 0 -1px 0 rgba(30, 12, 8, .35), 0 12px 24px -14px rgba(74, 34, 25, .8);
+    text-shadow: 0 1px 0 rgba(30, 12, 8, .35);
+    transition: background-position .6s var(--kl-out), box-shadow .3s ease-out;
+}
+.kl-on #single-product .js-addtocart.btn-primary:hover { background-position: 0 0, 38% 0, 0 0; box-shadow: inset 0 1px 0 rgba(227, 201, 168, .5), inset 0 -1px 0 rgba(30, 12, 8, .35), 0 16px 28px -14px rgba(74, 34, 25, .9); }
+.kl-on #single-product .js-addtocart.btn-primary:active { box-shadow: inset 0 2px 6px rgba(30, 12, 8, .35), 0 8px 16px -12px rgba(74, 34, 25, .7); }
+.kl-on #single-product .js-addtocart.btn-primary:focus-visible { outline: 2px solid var(--kl-brown); outline-offset: 3px; }
+.kl-on #single-product .js-addtocart.btn-primary:disabled { background: #b9aaa1; box-shadow: none; text-shadow: none; }
+.kl-on #single-product .form-quantity { border-radius: 10px; }
+.kl-on #single-product .form-quantity > .form-row { min-height: 52px; }
+@media (prefers-reduced-motion: reduce) {
+    .kl-on #single-product .js-addtocart.btn-primary { transition: none; }
+}

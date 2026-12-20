@@ -1,0 +1,7 @@
+{
+    "out": "kailah-box.js",
+    "standalone": true,
+    "js": ["pages/box/box.js"],
+    "css": ["pages/box/box.css"],
+    "html": "pages/box/box.html"
+}

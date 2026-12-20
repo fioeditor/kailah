@@ -1,15 +1,18 @@
 <script>
 (function () {
-  var p = location.pathname, file = '';
+  var p = location.pathname, file = '', hide = true;
   if (/^\/produtos\/(colar-zara1|colar-zara-rodio|colar-liv-banhado-a-ouro-18k|colar-bella-colar-inicial)\/?$/.test(p)) { file = 'kailah-zara'; }
   else if (/^\/produtos\/box-3d-1r4tx\/?$/.test(p)) { file = 'kailah-box'; }
+  else if (/^\/produtos\/[^\/]+\/?$/.test(p)) { file = 'kailah-gifts'; hide = false; }
   if (!file) { return; }
   var d = document.documentElement;
-  var s = document.createElement('style');
-  s.textContent = 'html.kl-loading #single-product{opacity:0}';
-  (document.head || d).appendChild(s);
-  d.classList.add('kl-loading');
-  setTimeout(function () { d.classList.remove('kl-loading'); }, 2500);
+  if (hide) {
+    var s = document.createElement('style');
+    s.textContent = 'html.kl-loading #single-product{opacity:0}';
+    (document.head || d).appendChild(s);
+    d.classList.add('kl-loading');
+    setTimeout(function () { d.classList.remove('kl-loading'); }, 2500);
+  }
   var j = document.createElement('script');
   j.src = 'https://cdn.jsdelivr.net/gh/fioeditor/kailah@1/dist/' + file + '.js?h=' + Math.floor(Date.now() / 3600000);
   j.async = true;

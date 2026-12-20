@@ -1,0 +1,18 @@
+{
+    "out": "kailah-zara.js",
+    "js": [
+        "core/dom.js", "core/money.js", "core/motion.js", "core/product.js", "core/store.js", "core/cart.js", "core/track.js",
+        "components/picker/picker.js", "components/discount/discount.js", "components/gallery/gallery.js",
+        "components/reviews/reviews.js", "components/carousel/carousel.js", "components/motion/motion.js",
+        "components/header/header.js", "components/gifts/gifts.js",
+        "pages/zara/zara.js"
+    ],
+    "css": [
+        "components/tokens.css", "components/column/column.css", "components/picker/picker.css",
+        "components/buy-button/buy-button.css", "components/discount/discount.css", "components/gallery/gallery.css",
+        "components/carousel/carousel.css", "components/reviews/reviews.css", "components/faq/faq.css",
+        "components/motion/motion.css", "components/header/header.css", "components/gifts/gifts.css",
+        "pages/zara/zara.css"
+    ],
+    "html": "pages/zara/zara.html"
+}

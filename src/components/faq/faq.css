@@ -1,0 +1,14 @@
+/* Accordion of <details>; the section background belongs to the page. */
+.kl-on .kl-faq details { border-bottom: 1px solid var(--kl-line); }
+.kl-on .kl-faq details:first-of-type { border-top: 1px solid var(--kl-line); }
+.kl-on .kl-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-size: 16px; font-weight: 600; color: var(--kl-ink); transition: color .2s ease-out; }
+.kl-on .kl-faq summary::-webkit-details-marker { display: none; }
+.kl-on .kl-faq summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border-right: 1.5px solid var(--kl-brown); border-bottom: 1.5px solid var(--kl-brown); transform: translateY(-3px) rotate(45deg); transition: transform .3s var(--kl-ease); }
+.kl-on .kl-faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.kl-on .kl-faq summary:hover { color: var(--kl-brown); }
+.kl-on .kl-faq details p { margin: 0 0 18px; font-size: 15px; line-height: 1.6; max-width: 68ch; }
+.kl-on .kl-faq details[open] p { animation: kl-open .4s var(--kl-ease); }
+@keyframes kl-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .kl-on .kl-faq details[open] p { animation: none; }
+}

@@ -1,0 +1,8 @@
+.kl-on #single-product .kl-save { order: 22; }
+.kl-on .kl-save { font-size: 14px; font-weight: 600; color: var(--kl-brown); margin: 2px 0 12px; }
+.kl-on .kl-save[hidden] { display: none !important; }
+.kl-on [data-component="discount-product-page-card"] { border-color: var(--kl-line) !important; border-radius: 10px !important; padding: 12px !important; gap: 10px !important; }
+.kl-on [data-component="discount-product-page-card"] button[class*="044FC6"] { color: var(--kl-brown) !important; text-decoration: underline; text-underline-offset: 2px; }
+.kl-on [data-component="discount-product-page-card"] button[aria-pressed] { border-color: var(--kl-line) !important; transition: border-color .2s ease-out, background-color .2s ease-out; }
+.kl-on [data-component="discount-product-page-card"] button[aria-pressed]:hover { border-color: var(--kl-sand) !important; }
+.kl-on [data-component="discount-product-page-card"] button[aria-pressed="true"] { border-color: var(--kl-brown) !important; background: #fbf3ee !important; }

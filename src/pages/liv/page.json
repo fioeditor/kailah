@@ -1,0 +1,9 @@
+{
+    "out": "kailah-liv.js",
+    "js": [
+        "core/dom.js", "core/money.js", "core/motion.js", "core/product.js", "core/store.js", "core/cart.js", "core/track.js",
+        "pages/liv/liv.js"
+    ],
+    "css": ["pages/liv/liv.css"],
+    "html": "pages/liv/liv.html"
+}

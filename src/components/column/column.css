@@ -1,0 +1,28 @@
+/* Buy column reordered by CSS: flex column, #product_form as display: contents, order per block. */
+.kl-on #single-product .product-info { display: flex; flex-direction: column; min-width: 0; }
+.kl-on #single-product #product_form { display: contents; }
+.kl-on #single-product .product-info > *,
+.kl-on #single-product #product_form > * { order: 50; flex: 0 0 auto; }
+.kl-on #single-product .product-info > .page-header-product,
+.kl-on #single-product .product-info > .divider,
+.kl-on #single-product #product_form > .divider { display: none; }
+.kl-on #single-product .product-info > .font-small.mt-3 { order: 6; color: var(--kl-mute); }
+.kl-on #single-product .product-info > .js-nubesdk-slot,
+.kl-on #single-product .product-info > .js-product-name { order: 10; }
+.kl-on #single-product .product-info > .js-price-container { order: 12; }
+.kl-on #single-product .product-info > .js-product-payments-container { order: 13; }
+.kl-on #single-product #product_form > .js-product-variants { order: 20; }
+.kl-on #single-product .product-info > [data-slot]:has([data-component="discount-product-page-card"]),
+.kl-on #single-product #product_form > [data-slot]:has([data-component="discount-product-page-card"]),
+.kl-on #single-product .product-info > .js-nubesdk-slot:has([data-component="discount-product-page-card"]),
+.kl-on #single-product #product_form > .js-nubesdk-slot:has([data-component="discount-product-page-card"]) { order: 21; }
+.kl-on #single-product #product_form > .js-nubesdk-slot,
+.kl-on #single-product #product_form > .form-row:not(.js-product-variants) { order: 24; }
+.kl-on #single-product #product_form > .js-added-to-cart-product-message { order: 25; }
+.kl-on #single-product .product-info > [data-slot="product_after_price_pdp"] { order: 35; }
+.kl-on #single-product .product-info > .js-product-detail-bottom { order: 40; }
+.kl-pk:not(.kl-on) #single-product #product_form { display: flex; flex-direction: column; }
+.kl-pk:not(.kl-on) #single-product #product_form > .js-nubesdk-slot:has(> [data-slot="after_product_detail_add_to_cart"]) { order: 1; }
+.kl-pk:not(.kl-on) #single-product #product_form > [data-slot="after_add_to_cart_pdp"],
+.kl-pk:not(.kl-on) #single-product #product_form > .js-added-to-cart-product-message { order: 2; }
+.kl-on #single-product #product_form > .js-nubesdk-slot:has(> [data-slot="after_product_detail_add_to_cart"]) { order: 25; }

@@ -1,0 +1,9 @@
+{
+    "out": "kailah-gifts.js",
+    "js": [
+        "core/dom.js", "core/money.js", "core/store.js", "core/cart.js",
+        "components/gifts/gifts.js",
+        "pages/gifts/gifts.js"
+    ],
+    "css": ["components/tokens.css", "components/gifts/gifts.css"]
+}

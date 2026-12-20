@@ -1,0 +1,3 @@
+.kl-on .header-fixed { transition: top .25s ease-out, opacity .25s ease-out; }
+.kl-on.kl-scrolled .header-fixed { top: 0 !important; opacity: 1 !important; }
+.kl-on:not(.kl-scrolled) .header-fixed { top: -8rem !important; opacity: 0 !important; }

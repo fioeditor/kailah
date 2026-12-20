@@ -1,0 +1,22 @@
+.kl-on #single-product .js-swiper-product { border-radius: 8px; }
+.kl-on .kl-gal-count, .kl-on .kl-gal-letter { position: absolute; z-index: 5; bottom: 12px; pointer-events: none; font-size: 12px; line-height: 1; padding: 7px 11px; border-radius: 99px; }
+.kl-on .kl-gal-count { right: 12px; background: rgba(255, 255, 255, .92); color: var(--kl-ink); font-variant-numeric: tabular-nums; }
+.kl-on .kl-gal-count i { font-style: normal; }
+.kl-on .kl-gal-count[hidden], .kl-on.kl-nopick .kl-gal-letter { display: none !important; }
+.kl-on .kl-gal-letter { left: 12px; background: var(--kl-brown); color: #fff; font-weight: 600; letter-spacing: .04em; }
+.kl-on .kl-gal-letter b { font-size: 14px; margin-left: 2px; }
+.kl-on #single-product .product-thumb { width: 64px; height: 64px; padding-bottom: 0 !important; border-radius: 6px; overflow: hidden; opacity: .55; transition: opacity .2s ease-out; }
+.kl-on #single-product .product-thumb img { height: 100%; }
+.kl-on #single-product .product-thumb:hover, .kl-on #single-product .product-thumb.selected { opacity: 1; }
+.kl-on #single-product .product-thumb.selected::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid var(--kl-brown); border-radius: 6px; }
+@media (max-width: 767px) {
+    .kl-on #single-product .row > .col-12[data-store^="product-image"] { padding-left: 0 !important; padding-right: 0 !important; }
+    .kl-on #single-product .row[data-store^="product-image"] { margin-left: 0; margin-right: 0; }
+    .kl-on #single-product .row[data-store^="product-image"] > .col-md { padding-left: 0 !important; padding-right: 0 !important; margin-top: 0 !important; }
+    .kl-on #single-product .js-swiper-product { border-radius: 0; }
+    .kl-on #single-product .row[data-store^="product-image"] > .order-last { padding-left: 16px; padding-right: 16px; margin-top: 10px !important; }
+}
+@media (min-width: 768px) {
+    .kl-on #single-product .row > .col-12[data-store^="product-image"] > .row { position: sticky; top: 130px; }
+    .kl-on #single-product .product-thumb { width: 72px; height: 72px; }
+}
