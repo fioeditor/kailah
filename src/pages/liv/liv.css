@@ -124,7 +124,6 @@ details[open] > summary .kl-lv-chev { margin-top: 4px; transform: rotate(-135deg
 /* Sold-out letters stay clickable: picking one leads to the waitlist. */
 .kl-lv-letters button.kl-lv-out { color: #b3a9a2; background: #faf7f4; text-decoration: line-through; text-decoration-thickness: 1px; }
 .kl-lv-letters button.kl-lv-out[aria-pressed="true"] { color: #fbf5ec; background: #8a6a5f; border-color: #8a6a5f; }
-.kl-lv-letters button.kl-lv-low::after { content: ""; position: absolute; top: 5px; right: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--lv-brand); }
 .kl-lv-lnote { min-height: 22px; margin-top: 8px !important; font-size: 14px; color: var(--lv-brand); }
 .kl-lv-info .kl-lv-btn { margin-top: 10px; }
 .kl-lv-msg { min-height: 0; margin-top: 8px !important; font-size: 14px; color: var(--lv-brand); }

@@ -115,8 +115,8 @@ function wireGallery() {
 
 function renderLetters() {
     $('.js-lv-letters').innerHTML = state.variants.map(function (v) {
-        var L = v.option0, out = !v.available, low = !out && v.stock != null && v.stock <= 5;
-        return '<button type="button" data-l="' + esc(L) + '" aria-pressed="' + (L === state.letter) + '"' + (out ? ' class="kl-lv-out" aria-label="' + esc(L) + ', esgotada: entrar na lista de espera"' : low ? ' class="kl-lv-low"' : '') + '>' + esc(L) + '</button>';
+        var L = v.option0, out = !v.available;
+        return '<button type="button" data-l="' + esc(L) + '" aria-pressed="' + (L === state.letter) + '"' + (out ? ' class="kl-lv-out" aria-label="' + esc(L) + ', esgotada: entrar na lista de espera"' : '') + '>' + esc(L) + '</button>';
     }).join('');
 }
 // Mirrors the letter on the theme's hidden select: the waitlist app (Cheguei) listens to the
